@@ -6,10 +6,10 @@
 <title>Меовиель игра</title>
 <style>
   :root {
-    --bg-dark: #070d1f;
-    --panel-bg: rgba(13, 25, 54, 0.88);
+    --bg-dark: #050a18;
+    --panel-bg: rgba(11, 22, 48, 0.9);
     --accent: #38bdf8;
-    --accent-glow: rgba(56, 189, 248, 0.5);
+    --accent-glow: rgba(56, 189, 248, 0.55);
     --gold: #fbbf24;
     --text: #f0f9ff;
     --border: rgba(125, 211, 252, 0.25);
@@ -30,106 +30,6 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-  }
-
-  /* --- SPLASH SCREEN --- */
-  #splash-screen {
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle at 50% 45%, #172a5e 0%, #091128 65%, #030712 100%);
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-  #splash-screen.hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(1.05);
-  }
-  .splash-stars {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: 
-      radial-gradient(2px 2px at 20% 25%, #fff, transparent),
-      radial-gradient(2px 2px at 80% 20%, #7dd3fc, transparent),
-      radial-gradient(2.5px 2.5px at 35% 75%, #bae6fd, transparent),
-      radial-gradient(2px 2px at 75% 70%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 50% 15%, #38bdf8, transparent);
-    opacity: 0.7;
-    animation: twinkle 3s infinite alternate;
-  }
-  @keyframes twinkle {
-    0% { opacity: 0.4; }
-    100% { opacity: 0.9; }
-  }
-  .splash-character {
-    width: 230px;
-    height: 245px;
-    pointer-events: none;
-    filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.8));
-    animation: splashJump 1.8s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
-    z-index: 2;
-  }
-  @keyframes splashJump {
-    0% { transform: translateY(160px) scale(0.7); opacity: 0; }
-    45% { transform: translateY(-45px) scale(1.06); opacity: 1; }
-    65% { transform: translateY(10px) scale(0.96); }
-    82% { transform: translateY(-12px) scale(1.02); }
-    100% { transform: translateY(0) scale(1); }
-  }
-  .splash-head-tilt {
-    transform-origin: 100px 75px;
-    animation: lookAtTitle 2.4s ease-in-out forwards;
-  }
-  @keyframes lookAtTitle {
-    0%, 55% { transform: rotate(0deg) translateY(0); }
-    75% { transform: rotate(-7deg) translateY(3px); }
-    90% { transform: rotate(5deg) translateY(3px); }
-    100% { transform: rotate(0deg) translateY(2px); }
-  }
-  .splash-title {
-    margin-top: 8px;
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 50%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
-    pointer-events: none;
-    z-index: 2;
-    text-align: center;
-  }
-  .splash-subtitle {
-    margin-top: 6px;
-    font-size: 13px;
-    color: #bae6fd;
-    pointer-events: none;
-    z-index: 2;
-  }
-  .splash-play-btn {
-    margin-top: 24px;
-    background: linear-gradient(135deg, #0284c7, #38bdf8);
-    border: 2px solid #e0f2fe;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 800;
-    padding: 14px 40px;
-    border-radius: 30px;
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
-    cursor: pointer;
-    position: relative;
-    z-index: 110;
-    touch-action: manipulation;
-    transition: transform 0.15s;
-  }
-  .splash-play-btn:active {
-    transform: scale(0.94);
   }
 
   /* Top Stats Bar */
@@ -193,6 +93,7 @@
     transition: width 0.3s ease;
     border-radius: 3px;
   }
+
   /* Main Scene */
   .scene {
     flex: 1;
@@ -201,19 +102,19 @@
     transition: background 0.5s ease;
   }
   .scene.home {
-    background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 70%, #060b19 100%);
+    background: radial-gradient(circle at 50% 35%, #162342 0%, #0b1326 70%, #040814 100%);
   }
   .scene.kitchen {
-    background: radial-gradient(circle at 50% 30%, #1e3a5f 0%, #0f2544 75%, #081529 100%);
+    background: radial-gradient(circle at 50% 35%, #1b365d 0%, #0d203d 75%, #061021 100%);
   }
   .scene.school {
-    background: radial-gradient(circle at 50% 30%, #16302b 0%, #0d1f1c 75%, #061210 100%);
+    background: radial-gradient(circle at 50% 35%, #142d28 0%, #0a1b18 75%, #040d0b 100%);
   }
   .scene.street {
-    background: linear-gradient(180deg, #06102b 0%, #0f295c 65%, #1e3a8a 66%, #e0f2fe 67%, #bae6fd 100%);
+    background: linear-gradient(180deg, #050d24 0%, #0e2657 65%, #1e3a8a 66%, #e0f2fe 67%, #bae6fd 100%);
   }
   .scene.shop {
-    background: radial-gradient(circle at 50% 30%, #2e1d47 0%, #1a102b 75%, #0c0617 100%);
+    background: radial-gradient(circle at 50% 35%, #291940 0%, #160d24 75%, #090412 100%);
   }
 
   /* Environment Props */
@@ -230,85 +131,85 @@
     backdrop-filter: blur(4px);
     font-size: 12px;
     text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s;
   }
   .prop:active { transform: scale(0.95); }
-  .prop-icon { font-size: 28px; margin-bottom: 2px; }
+  .prop-icon { font-size: 26px; margin-bottom: 2px; }
   .prop-desk {
-    left: 12px;
-    bottom: 25px;
-    width: 105px;
-    height: 85px;
+    left: 10px;
+    bottom: 20px;
+    width: 100px;
+    height: 82px;
     border-color: rgba(251, 191, 36, 0.4);
   }
   .prop-bed {
-    right: 12px;
-    bottom: 25px;
-    width: 115px;
-    height: 85px;
+    right: 10px;
+    bottom: 20px;
+    width: 108px;
+    height: 82px;
     border-color: rgba(167, 139, 250, 0.4);
   }
   .prop-floor-bag {
     left: 50%;
     transform: translateX(-50%);
-    bottom: 14px;
-    background: rgba(14, 165, 233, 0.15);
+    bottom: 12px;
+    background: rgba(14, 165, 233, 0.16);
     border: 1px dashed #38bdf8;
-    padding: 6px 12px;
+    padding: 5px 10px;
+    font-size: 11px;
   }
   .prop-board {
-    top: 16px;
+    top: 12px;
     left: 50%;
     transform: translateX(-50%);
-    width: 85%;
+    width: 86%;
     max-width: 320px;
     background: #064e3b;
     border: 4px solid #78350f;
-    padding: 10px;
+    padding: 8px;
     box-shadow: 0 6px 16px rgba(0,0,0,0.4);
   }
 
-  /* Meoviel Character (Draggable, Winged, No Arms) */
+  /* Detailed Meoviel Character (Matched to Reference Art, No Arms) */
   #meoviel {
     position: absolute;
-    width: 190px;
-    height: 210px;
-    left: calc(50% - 95px);
-    top: calc(50% - 115px);
+    width: 245px;
+    height: 255px;
+    left: calc(50% - 122px);
+    top: calc(46% - 127px);
     cursor: grab;
     z-index: 10;
     touch-action: none;
-    transition: filter 0.3s;
-    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65));
+    filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.7));
   }
   #meoviel:active {
     cursor: grabbing;
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   @keyframes floatWings {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-6px); }
   }
   .floating {
-    animation: floatWings 3s ease-in-out infinite;
+    animation: floatWings 3.2s ease-in-out infinite;
   }
-  @keyframes wingFlapLeft {
+  @keyframes wingSwayL {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(8deg); }
+    50% { transform: rotate(4deg); }
   }
-  @keyframes wingFlapRight {
+  @keyframes wingSwayR {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-8deg); }
+    50% { transform: rotate(-4deg); }
   }
-  .wing-l { transform-origin: 85px 95px; animation: wingFlapLeft 2.6s ease-in-out infinite; }
-  .wing-r { transform-origin: 115px 95px; animation: wingFlapRight 2.6s ease-in-out infinite; }
+  .wing-l { transform-origin: 96px 102px; animation: wingSwayL 2.8s ease-in-out infinite; }
+  .wing-r { transform-origin: 144px 102px; animation: wingSwayR 2.8s ease-in-out infinite; }
 
   .speech-bubble {
     position: absolute;
-    top: -36px;
+    top: -32px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(10, 18, 38, 0.94);
     border: 1px solid #38bdf8;
     color: #e0f2fe;
     padding: 5px 12px;
@@ -318,7 +219,8 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 30;
   }
   .speech-bubble.show { opacity: 1; }
 
@@ -445,7 +347,6 @@
     border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.08);
   }
-  /* Chat UI */
   .chat-messages {
     height: 240px;
     overflow-y: auto;
@@ -487,7 +388,6 @@
     font-size: 14px;
     outline: none;
   }
-  /* Snowball Minigame */
   .snow-target {
     position: absolute;
     font-size: 36px;
@@ -500,9 +400,9 @@
   }
   .sleeping-zzz {
     position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 22px;
+    top: 8px;
+    right: 24px;
+    font-size: 20px;
     color: #bae6fd;
     font-weight: bold;
     display: none;
@@ -510,59 +410,6 @@
 </style>
 </head>
 <body>
-
-  <!-- Splash Screen -->
-  <div id="splash-screen">
-    <div class="splash-stars"></div>
-    <div class="splash-character">
-      <svg viewBox="0 0 200 220" width="100%" height="100%">
-        <defs>
-          <radialGradient id="splashFurGrad" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#7dd3fc"/>
-            <stop offset="60%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#1e3a8a"/>
-          </radialGradient>
-          <linearGradient id="splashWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="50%" stop-color="#1d4ed8"/>
-            <stop offset="100%" stop-color="#e0f2fe"/>
-          </linearGradient>
-        </defs>
-        <path d="M 105 155 Q 155 150 162 190 Q 135 205 102 182 Z" fill="url(#splashFurGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-        <circle cx="148" cy="182" r="2.5" fill="#fff"/>
-        <g class="wing-l">
-          <path d="M 86 98 Q 35 65 12 135 Q 28 132 34 118 Q 36 145 50 152 Q 55 130 62 122 Q 66 146 78 148 Q 84 125 88 112 Z" fill="url(#splashWingGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-          <circle cx="32" cy="112" r="2" fill="#fff"/>
-        </g>
-        <g class="wing-r">
-          <path d="M 114 98 Q 165 65 188 135 Q 172 132 166 118 Q 164 145 150 152 Q 145 130 138 122 Q 134 146 122 148 Q 116 125 112 112 Z" fill="url(#splashWingGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-          <circle cx="168" cy="112" r="2" fill="#fff"/>
-        </g>
-        <path d="M 86 94 L 114 94 L 118 145 L 122 198 Q 112 204 104 198 L 100 162 L 96 198 Q 88 204 78 198 L 82 145 Z" fill="url(#splashFurGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
-        <polygon points="100,122 102,128 108,128 103,132 105,138 100,134 95,138 97,132 92,128 98,128" fill="#e0f2fe"/>
-        <path d="M 88 94 Q 100 102 112 94" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-dasharray="3,2"/>
-        <circle cx="100" cy="99" r="3.5" fill="#fff"/>
-        <g class="splash-head-tilt">
-          <polygon points="68,62 62,24 88,46" fill="url(#splashFurGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-          <polygon points="132,62 138,24 112,46" fill="url(#splashFurGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-          <ellipse cx="100" cy="68" rx="34" ry="28" fill="url(#splashFurGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
-          <polygon points="66,68 56,74 68,80" fill="#38bdf8"/>
-          <polygon points="134,68 144,74 132,80" fill="#38bdf8"/>
-          <ellipse cx="86" cy="70" rx="7" ry="9" fill="#0f172a"/>
-          <circle cx="85" cy="72" r="3" fill="#fff"/>
-          <circle cx="88" cy="66" r="1.5" fill="#7dd3fc"/>
-          <ellipse cx="114" cy="70" rx="7" ry="9" fill="#0f172a"/>
-          <circle cx="113" cy="72" r="3" fill="#fff"/>
-          <circle cx="116" cy="66" r="1.5" fill="#7dd3fc"/>
-          <polygon points="98,78 102,78 100,81" fill="#bae6fd"/>
-          <path d="M 95 84 Q 100 88 105 84" fill="none" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
-        </g>
-      </svg>
-    </div>
-    <div class="splash-title">Меовиель игра</div>
-    <div class="splash-subtitle">✨ Волшебный питомец ждёт тебя ✨</div>
-    <button type="button" class="splash-play-btn" id="play-btn" onclick="startGameFromSplash()" ontouchend="startGameFromSplash()">Играть 💙</button>
-  </div>
 
   <!-- Top Stats -->
   <div class="top-bar">
@@ -594,70 +441,144 @@
   <div class="scene home" id="scene">
     <div id="env-props"></div>
 
+    <!-- Detailed Art-Matched Meoviel SVG (No Arms) -->
     <div id="meoviel" class="floating">
       <div class="speech-bubble" id="speech-bubble">Привет! ✨</div>
       <div class="sleeping-zzz" id="zzz">Zzz... 💤</div>
-      <svg viewBox="0 0 200 220" width="100%" height="100%">
+      <svg viewBox="0 0 240 250" width="100%" height="100%">
         <defs>
-          <radialGradient id="furGrad" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#7dd3fc"/>
-            <stop offset="60%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#1e3a8a"/>
+          <!-- Glowing Cyan-Blue Body Gradient -->
+          <radialGradient id="bodyCyan" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#a5f3fc"/>
+            <stop offset="45%" stop-color="#0ea5e9"/>
+            <stop offset="85%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#172554"/>
           </radialGradient>
-          <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="50%" stop-color="#1d4ed8"/>
-            <stop offset="100%" stop-color="#e0f2fe"/>
+          <!-- Deep Royal Blue to Ice White Wing Feathers -->
+          <linearGradient id="wingFeathers" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="35%" stop-color="#2563eb"/>
+            <stop offset="72%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#f0f9ff"/>
           </linearGradient>
+          <!-- Dark Starry Paws -->
+          <linearGradient id="pawGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#1e3a8a"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <!-- Fluffy Fur Highlight -->
+          <linearGradient id="furHead" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#bae6fd"/>
+            <stop offset="50%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#1e40af"/>
+          </linearGradient>
+          <!-- Sparkling Star Pattern -->
+          <pattern id="starDust" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="6" r="1" fill="#ffffff" opacity="0.85"/>
+            <circle cx="16" cy="14" r="1.2" fill="#e0f2fe" opacity="0.9"/>
+            <circle cx="10" cy="20" r="0.8" fill="#ffffff" opacity="0.7"/>
+            <circle cx="20" cy="4" r="0.9" fill="#bae6fd" opacity="0.8"/>
+          </pattern>
         </defs>
 
+        <!-- School Backpack (Only visible in School) -->
         <g id="worn-backpack" style="display:none;">
-          <rect x="74" y="96" width="52" height="46" rx="12" fill="#0369a1" stroke="#bae6fd" stroke-width="2.5"/>
-          <path d="M 85 96 Q 100 84 115 96" fill="none" stroke="#7dd3fc" stroke-width="3"/>
-          <circle cx="100" cy="118" r="5" fill="#fbbf24"/>
+          <rect x="92" y="102" width="56" height="50" rx="14" fill="#0369a1" stroke="#bae6fd" stroke-width="2.5"/>
+          <path d="M 102 102 Q 120 88 138 102" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+          <circle cx="120" cy="126" r="6" fill="#fbbf24"/>
         </g>
 
-        <path d="M 105 155 Q 155 150 162 190 Q 135 205 102 182 Z" fill="url(#furGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-        <circle cx="148" cy="182" r="2.5" fill="#fff"/>
+        <!-- Multi-Layered Fluffy Tail Sweeping Right -->
+        <g>
+          <path d="M 118 165 Q 158 175 196 168 Q 176 196 150 196 Q 178 206 190 212 Q 152 224 122 204 Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.2"/>
+          <path d="M 122 172 Q 155 182 184 180 Q 162 202 126 198 Z" fill="url(#starDust)"/>
+          <polygon points="168,186 170,191 175,191 171,194 173,199 168,196 163,199 165,194 161,191 166,191" fill="#fff"/>
+        </g>
 
+        <!-- Dark Blue Skirt/Hip Fluff Behind Legs -->
+        <path d="M 94 134 L 146 134 L 154 164 Q 120 172 86 164 Z" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+        <!-- White Fluffy Hip Frills (from reference) -->
+        <path d="M 88 148 Q 76 152 78 162 Q 72 170 80 178 Q 78 186 88 186 Q 94 172 94 154 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.2"/>
+        <path d="M 152 148 Q 164 152 162 162 Q 168 170 160 178 Q 162 186 152 186 Q 146 172 146 154 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.2"/>
+
+        <!-- Torso & Legs (Strictly NO ARMS, Digitigrade Feline Paws) -->
+        <path d="M 104 98 L 136 98 L 142 138 L 150 185 L 154 226 Q 142 234 130 226 L 130 192 L 120 162 L 110 192 L 110 226 Q 98 234 86 226 L 90 185 L 98 138 Z" fill="url(#bodyCyan)" stroke="#7dd3fc" stroke-width="1.4"/>
+        <!-- Starry Sparkles Overlay on Body -->
+        <path d="M 104 98 L 136 98 L 142 138 L 150 185 L 154 226 Q 142 234 130 226 L 130 192 L 120 162 L 110 192 L 110 226 Q 98 234 86 226 L 90 185 L 98 138 Z" fill="url(#starDust)"/>
+        <!-- Dark Gradient Paws & Claws -->
+        <path d="M 88 205 L 110 205 L 110 226 Q 98 234 86 226 Z" fill="url(#pawGrad)"/>
+        <path d="M 130 205 L 152 205 L 154 226 Q 142 234 130 226 Z" fill="url(#pawGrad)"/>
+        <line x1="93" y1="222" x2="93" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
+        <line x1="102" y1="222" x2="102" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
+        <line x1="138" y1="222" x2="138" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
+        <line x1="147" y1="222" x2="147" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
+
+        <!-- Bright 4-Point Stars on Belly & Knees (exact from art) -->
+        <path d="M 120 130 L 122 137 L 129 139 L 122 141 L 120 148 L 118 141 L 111 139 L 118 137 Z" fill="#ffffff"/>
+        <path d="M 100 182 L 101.5 187 L 106.5 188.5 L 101.5 190 L 100 195 L 98.5 190 L 93.5 188.5 L 98.5 187 Z" fill="#ffffff"/>
+        <path d="M 140 182 L 141.5 187 L 146.5 188.5 L 141.5 190 L 140 195 L 138.5 190 L 133.5 188.5 L 138.5 187 Z" fill="#ffffff"/>
+
+        <!-- Large Detailed Drooping Left Wing -->
         <g class="wing-l">
-          <path d="M 86 98 Q 35 65 12 135 Q 28 132 34 118 Q 36 145 50 152 Q 55 130 62 122 Q 66 146 78 148 Q 84 125 88 112 Z" fill="url(#wingGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-          <circle cx="32" cy="112" r="2" fill="#fff"/>
-          <circle cx="52" cy="126" r="1.8" fill="#fff"/>
+          <path d="M 102 102 Q 66 72 48 96 Q 28 136 16 196 Q 26 198 32 180 Q 32 204 42 206 Q 48 184 52 172 Q 54 194 64 196 Q 68 172 72 158 Q 76 176 84 176 Q 92 145 102 118 Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.4"/>
+          <path d="M 102 102 Q 66 72 48 96 Q 28 136 16 196 Q 26 198 32 180 Q 32 204 42 206 Q 48 184 52 172 Q 54 194 64 196 Q 68 172 72 158 Q 76 176 84 176 Q 92 145 102 118 Z" fill="url(#starDust)"/>
+          <!-- Glowing Cyan Diamonds on Wing Shoulder -->
+          <polygon points="56,92 62,84 66,94 60,102" fill="#a5f3fc"/>
+          <polygon points="68,90 74,82 78,92 72,100" fill="#e0f2fe"/>
+          <polygon points="80,92 85,85 88,94 83,100" fill="#7dd3fc"/>
         </g>
 
+        <!-- Large Detailed Drooping Right Wing -->
         <g class="wing-r">
-          <path d="M 114 98 Q 165 65 188 135 Q 172 132 166 118 Q 164 145 150 152 Q 145 130 138 122 Q 134 146 122 148 Q 116 125 112 112 Z" fill="url(#wingGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-          <circle cx="168" cy="112" r="2" fill="#fff"/>
-          <circle cx="148" cy="126" r="1.8" fill="#fff"/>
+          <path d="M 138 102 Q 174 72 192 96 Q 212 136 224 196 Q 214 198 208 180 Q 208 204 198 206 Q 192 184 188 172 Q 186 194 176 196 Q 172 172 168 158 Q 164 176 156 176 Q 148 145 138 118 Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.4"/>
+          <path d="M 138 102 Q 174 72 192 96 Q 212 136 224 196 Q 214 198 208 180 Q 208 204 198 206 Q 192 184 188 172 Q 186 194 176 196 Q 172 172 168 158 Q 164 176 156 176 Q 148 145 138 118 Z" fill="url(#starDust)"/>
+          <!-- Glowing Cyan Diamonds on Wing Shoulder -->
+          <polygon points="184,92 178,84 174,94 180,102" fill="#a5f3fc"/>
+          <polygon points="172,90 166,82 162,92 168,100" fill="#e0f2fe"/>
+          <polygon points="160,92 155,85 152,94 157,100" fill="#7dd3fc"/>
         </g>
 
-        <path d="M 86 94 L 114 94 L 118 145 L 122 198 Q 112 204 104 198 L 100 162 L 96 198 Q 88 204 78 198 L 82 145 Z" fill="url(#furGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
-        <polygon points="100,122 102,128 108,128 103,132 105,138 100,134 95,138 97,132 92,128 98,128" fill="#e0f2fe"/>
-        <path d="M 88 94 Q 100 102 112 94" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-dasharray="3,2"/>
-        <circle cx="100" cy="99" r="3.5" fill="#fff"/>
+        <!-- Chest Fluff & Pearl Star Necklace -->
+        <path d="M 96 96 L 106 116 L 114 108 L 120 122 L 126 108 L 134 116 L 144 96 Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+        <path d="M 104 94 Q 120 103 136 94" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="2.5,2"/>
+        <circle cx="120" cy="100" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M 120 93 L 121.5 98.5 L 127 100 L 121.5 101.5 L 120 107 L 118.5 101.5 L 113 100 L 118.5 98.5 Z" fill="#1d4ed8"/>
 
-        <polygon points="68,62 62,24 88,46" fill="url(#furGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-        <polygon points="132,62 138,24 112,46" fill="url(#furGrad)" stroke="#bae6fd" stroke-width="1.5"/>
-        <ellipse cx="100" cy="68" rx="34" ry="28" fill="url(#furGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
-        <polygon points="66,68 56,74 68,80" fill="#38bdf8"/>
-        <polygon points="134,68 144,74 132,80" fill="#38bdf8"/>
+        <!-- Fluffy Feline Head, Pointed Ears & Rich Hair Tufts -->
+        <!-- Ears -->
+        <polygon points="86,52 82,16 110,36" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
+        <polygon points="90,46 87,24 104,38" fill="#7dd3fc" opacity="0.6"/>
+        <polygon points="154,52 158,16 130,36" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
+        <polygon points="150,46 153,24 136,38" fill="#7dd3fc" opacity="0.6"/>
 
+        <!-- Main Face & Fluffy Cheek Fur -->
+        <path d="M 84 54 Q 74 64 82 72 Q 74 80 86 86 Q 94 94 120 94 Q 146 94 154 86 Q 166 80 158 72 Q 166 64 156 54 Q 144 34 120 34 Q 96 34 84 54 Z" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
+
+        <!-- Big Expressive Blue Anime Eyes -->
         <g id="eyes-open">
-          <ellipse cx="86" cy="68" rx="7" ry="9" fill="#0f172a"/>
-          <circle cx="84" cy="65" r="3" fill="#fff"/>
-          <circle cx="88" cy="71" r="1.5" fill="#7dd3fc"/>
+          <ellipse cx="104" cy="64" rx="8.5" ry="10" fill="#0f172a"/>
+          <ellipse cx="104" cy="65" rx="6.5" ry="7.5" fill="#2563eb"/>
+          <circle cx="101" cy="60" r="3.2" fill="#ffffff"/>
+          <circle cx="106" cy="68" r="1.8" fill="#bae6fd"/>
 
-          <ellipse cx="114" cy="68" rx="7" ry="9" fill="#0f172a"/>
-          <circle cx="112" cy="65" r="3" fill="#fff"/>
-          <circle cx="116" cy="71" r="1.5" fill="#7dd3fc"/>
+          <ellipse cx="136" cy="64" rx="8.5" ry="10" fill="#0f172a"/>
+          <ellipse cx="136" cy="65" rx="6.5" ry="7.5" fill="#2563eb"/>
+          <circle cx="133" cy="60" r="3.2" fill="#ffffff"/>
+          <circle cx="138" cy="68" r="1.8" fill="#bae6fd"/>
         </g>
         <g id="eyes-closed" style="display:none;">
-          <path d="M 79 68 Q 86 74 93 68" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M 107 68 Q 114 74 121 68" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 96 64 Q 104 71 112 64" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 128 64 Q 136 71 144 64" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
         </g>
-        <polygon points="98,76 102,76 100,79" fill="#bae6fd"/>
-        <path d="M 95 82 Q 100 86 105 82" fill="none" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Fluffy Forehead Bangs Overlapping Eyes (just like the picture) -->
+        <path d="M 92 42 Q 104 30 120 38 Q 136 30 148 42 Q 142 54 134 52 Q 128 64 120 62 Q 112 64 106 52 Q 98 54 92 42 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>
+        <path d="M 112 40 Q 120 52 126 42" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- Little Nose & Cute Mouth -->
+        <polygon points="118,74 122,74 120,77" fill="#0f172a"/>
+        <path d="M 116 81 Q 120 84 124 81" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -687,20 +608,6 @@
   </div>
 
 <script>
-  let splashClosed = false;
-  function startGameFromSplash() {
-    if (splashClosed) return;
-    splashClosed = true;
-    const splash = document.getElementById('splash-screen');
-    if (splash) {
-      splash.classList.add('hidden');
-      setTimeout(() => {
-        splash.style.display = 'none';
-        checkOfflineActivity();
-      }, 500);
-    }
-  }
-
   const defaultState = {
     coins: 50,
     hunger: 80,
@@ -765,7 +672,7 @@
             <button class="btn" style="margin-top:10px; width:100%;" onclick="closeModal()">Обнять Меовиеля 💙</button>
           </div>
         `);
-      }, 300);
+      }, 400);
     }
   }
 
@@ -816,8 +723,8 @@
     const dy = e.clientY - startY;
     if (Math.abs(dx) > 5 || Math.abs(dy) > 5) hasMoved = true;
     const scene = document.getElementById('scene');
-    const newX = Math.max(0, Math.min(scene.clientWidth - petEl.clientWidth, origX + dx));
-    const newY = Math.max(10, Math.min(scene.clientHeight - petEl.clientHeight, origY + dy));
+    const newX = Math.max(-20, Math.min(scene.clientWidth - petEl.clientWidth + 20, origX + dx));
+    const newY = Math.max(0, Math.min(scene.clientHeight - petEl.clientHeight + 10, origY + dy));
     petEl.style.left = newX + 'px';
     petEl.style.top = newY + 'px';
   });
@@ -868,8 +775,8 @@
     propsEl.innerHTML = '';
     actionsEl.innerHTML = '';
 
-    petEl.style.left = 'calc(50% - 95px)';
-    petEl.style.top = (loc === 'school') ? 'calc(55% - 90px)' : 'calc(46% - 105px)';
+    petEl.style.left = 'calc(50% - 122px)';
+    petEl.style.top = (loc === 'school') ? 'calc(54% - 115px)' : 'calc(45% - 125px)';
 
     if (loc === 'home') {
       propsEl.innerHTML = `
@@ -878,7 +785,7 @@
           <div>Стол (Уроки)</div>
         </div>
         <div class="prop prop-floor-bag" onclick="openBackpack()">
-          <div>🎒 Рюкзак на полу (${state.backpack.length})</div>
+          <div>🎒 Рюкзак (${state.backpack.length})</div>
         </div>
         <div class="prop prop-bed" id="prop-bed" onclick="toggleSleep()">
           <div class="prop-icon">🛏️✨</div>
@@ -893,7 +800,7 @@
       `;
     } else if (loc === 'kitchen') {
       propsEl.innerHTML = `
-        <div class="prop" style="top:18px; left:50%; transform:translateX(-50%); width:80%;">
+        <div class="prop" style="top:14px; left:50%; transform:translateX(-50%); width:80%;">
           <div style="font-weight:700; color:#7dd3fc;">🍽️ Уютная кухня Меовиеля</div>
         </div>
       `;
@@ -908,7 +815,7 @@
       propsEl.innerHTML = `
         <div class="prop prop-board" onclick="boardTask()">
           <div style="font-size:11px; color:#a7f3d0;">Урок: <b>${subj}</b></div>
-          <div style="font-size:14px; font-weight:700; margin-top:4px;">🧑‍🏫 Нажми, чтобы ответить у доски!</div>
+          <div style="font-size:13px; font-weight:700; margin-top:3px;">🧑‍🏫 Нажми, чтобы ответить у доски!</div>
         </div>
       `;
       actionsEl.innerHTML = `
@@ -932,7 +839,7 @@
       say('Как красиво на улице! Поиграем? ❄️');
     } else if (loc === 'shop') {
       propsEl.innerHTML = `
-        <div class="prop" style="top:16px; left:50%; transform:translateX(-50%); width:85%;">
+        <div class="prop" style="top:14px; left:50%; transform:translateX(-50%); width:85%;">
           <div style="font-weight:700; color:#e9d5ff;">🛍️ Магазин вкусняшек</div>
           <div style="font-size:11px; opacity:0.8;">Покупки сразу кладутся в рюкзачок!</div>
         </div>
@@ -1196,5 +1103,4 @@
     }
     if (t.includes('как дела') || t.includes('ты как') || t.includes('настроение')) {
       if (state.hunger < 35) return 'Честно говоря, у меня немного урчит в животике... Может, поедим блинчиков на кухне? 🥞';
-      if (state.energy < 30) return 'Я немного сонный, крылышки устали... Скоро пойду в кроватку 🛏️';
-      return `У меня всё просто волшебно! Счастье на ${state.happy}%, а в копилке ${state.coins} монеток 💙`;
+      if (state.energy < 30) return 'Я немного сонный
