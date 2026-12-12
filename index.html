@@ -1,1106 +1,316 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Меовиель игра</title>
 <style>
-  :root {
-    --bg-dark: #050a18;
-    --panel-bg: rgba(11, 22, 48, 0.9);
-    --accent: #38bdf8;
-    --accent-glow: rgba(56, 189, 248, 0.55);
-    --gold: #fbbf24;
-    --text: #f0f9ff;
-    --border: rgba(125, 211, 252, 0.25);
-  }
-  * {
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg-dark);
-    color: var(--text);
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  /* Top Stats Bar */
-  .top-bar {
-    background: var(--panel-bg);
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 20;
-  }
-  .header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .pet-title {
-    font-weight: 800;
-    font-size: 16px;
-    color: #7dd3fc;
-    text-shadow: 0 0 8px var(--accent-glow);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .coins-badge {
-    background: rgba(251, 191, 36, 0.15);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 13px;
-  }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-  }
-  .stat-item {
-    background: rgba(255,255,255,0.06);
-    border-radius: 8px;
-    padding: 4px 6px;
-    font-size: 11px;
-  }
-  .stat-label {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 3px;
-    opacity: 0.9;
-  }
-  .bar-bg {
-    height: 5px;
-    background: rgba(0,0,0,0.5);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    transition: width 0.3s ease;
-    border-radius: 3px;
-  }
-
-  /* Main Scene */
-  .scene {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.5s ease;
-  }
-  .scene.home {
-    background: radial-gradient(circle at 50% 35%, #162342 0%, #0b1326 70%, #040814 100%);
-  }
-  .scene.kitchen {
-    background: radial-gradient(circle at 50% 35%, #1b365d 0%, #0d203d 75%, #061021 100%);
-  }
-  .scene.school {
-    background: radial-gradient(circle at 50% 35%, #142d28 0%, #0a1b18 75%, #040d0b 100%);
-  }
-  .scene.street {
-    background: linear-gradient(180deg, #050d24 0%, #0e2657 65%, #1e3a8a 66%, #e0f2fe 67%, #bae6fd 100%);
-  }
-  .scene.shop {
-    background: radial-gradient(circle at 50% 35%, #291940 0%, #160d24 75%, #090412 100%);
-  }
-
-  /* Environment Props */
-  .prop {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
-    padding: 8px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    backdrop-filter: blur(4px);
-    font-size: 12px;
-    text-align: center;
-    transition: transform 0.2s;
-  }
-  .prop:active { transform: scale(0.95); }
-  .prop-icon { font-size: 26px; margin-bottom: 2px; }
-  .prop-desk {
-    left: 10px;
-    bottom: 20px;
-    width: 100px;
-    height: 82px;
-    border-color: rgba(251, 191, 36, 0.4);
-  }
-  .prop-bed {
-    right: 10px;
-    bottom: 20px;
-    width: 108px;
-    height: 82px;
-    border-color: rgba(167, 139, 250, 0.4);
-  }
-  .prop-floor-bag {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 12px;
-    background: rgba(14, 165, 233, 0.16);
-    border: 1px dashed #38bdf8;
-    padding: 5px 10px;
-    font-size: 11px;
-  }
-  .prop-board {
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 86%;
-    max-width: 320px;
-    background: #064e3b;
-    border: 4px solid #78350f;
-    padding: 8px;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
-  }
-
-  /* Detailed Meoviel Character (Matched to Reference Art, No Arms) */
-  #meoviel {
-    position: absolute;
-    width: 245px;
-    height: 255px;
-    left: calc(50% - 122px);
-    top: calc(46% - 127px);
-    cursor: grab;
-    z-index: 10;
-    touch-action: none;
-    filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.7));
-  }
-  #meoviel:active {
-    cursor: grabbing;
-    transform: scale(1.03);
-  }
-  @keyframes floatWings {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
-  }
-  .floating {
-    animation: floatWings 3.2s ease-in-out infinite;
-  }
-  @keyframes wingSwayL {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(4deg); }
-  }
-  @keyframes wingSwayR {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-4deg); }
-  }
-  .wing-l { transform-origin: 96px 102px; animation: wingSwayL 2.8s ease-in-out infinite; }
-  .wing-r { transform-origin: 144px 102px; animation: wingSwayR 2.8s ease-in-out infinite; }
-
-  .speech-bubble {
-    position: absolute;
-    top: -32px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(10, 18, 38, 0.94);
-    border: 1px solid #38bdf8;
-    color: #e0f2fe;
-    padding: 5px 12px;
-    border-radius: 14px;
-    font-size: 12px;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-    z-index: 30;
-  }
-  .speech-bubble.show { opacity: 1; }
-
-  /* Controls & Panels */
-  .controls-area {
-    background: var(--panel-bg);
-    border-top: 1px solid var(--border);
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 20;
-  }
-  .action-buttons {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .action-buttons::-webkit-scrollbar { display: none; }
-  .btn {
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: #e0f2fe;
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.2s, transform 0.1s;
-  }
-  .btn:active {
-    background: rgba(56, 189, 248, 0.35);
-    transform: scale(0.96);
-  }
-  .btn-gold {
-    background: rgba(251, 191, 36, 0.18);
-    border-color: rgba(251, 191, 36, 0.5);
-    color: #fef08a;
-  }
-  .nav-bar {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 4px;
-  }
-  .nav-btn {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid transparent;
-    color: #94a3b8;
-    padding: 6px 2px;
-    border-radius: 8px;
-    font-size: 11px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    cursor: pointer;
-  }
-  .nav-btn.active {
-    background: rgba(56, 189, 248, 0.2);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 700;
-  }
-  .nav-icon { font-size: 16px; }
-
-  /* Modals */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(3, 7, 18, 0.82);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal-card {
-    background: #0f172a;
-    border: 1px solid #38bdf8;
-    border-radius: 16px;
-    width: 100%;
-    max-width: 380px;
-    max-height: 82dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 150, 255, 0.25);
-  }
-  .modal-header {
-    padding: 12px 16px;
-    background: rgba(56, 189, 248, 0.12);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    color: #7dd3fc;
-  }
-  .close-btn {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    font-size: 20px;
-    cursor: pointer;
-  }
-  .modal-body {
-    padding: 14px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .list-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255,255,255,0.05);
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .chat-messages {
-    height: 240px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 4px;
-  }
-  .msg {
-    max-width: 82%;
-    padding: 8px 12px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .msg.bot {
-    align-self: flex-start;
-    background: rgba(56, 189, 248, 0.18);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #e0f2fe;
-  }
-  .msg.user {
-    align-self: flex-end;
-    background: #0284c7;
-    color: #fff;
-  }
-  .chat-input-row {
-    display: flex;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .chat-input {
-    flex: 1;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 12px;
-    color: #fff;
-    font-size: 14px;
-    outline: none;
-  }
-  .snow-target {
-    position: absolute;
-    font-size: 36px;
-    cursor: pointer;
-    animation: popTarget 0.3s ease;
-  }
-  @keyframes popTarget {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
-  }
-  .sleeping-zzz {
-    position: absolute;
-    top: 8px;
-    right: 24px;
-    font-size: 20px;
-    color: #bae6fd;
-    font-weight: bold;
-    display: none;
-  }
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,sans-serif}
+body{margin:0;background:#050a18;color:#f0f9ff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top-bar{background:rgba(11,22,48,.92);padding:8px 12px;border-bottom:1px solid rgba(125,211,252,.25);z-index:20}
+.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pet-title{font-weight:800;font-size:16px;color:#7dd3fc;text-shadow:0 0 8px rgba(56,189,248,.6)}
+.coins-badge{background:rgba(251,191,36,.15);border:1px solid #fbbf24;color:#fbbf24;padding:3px 10px;border-radius:20px;font-weight:700;font-size:13px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat-item{background:rgba(255,255,255,.06);border-radius:8px;padding:4px 6px;font-size:11px}
+.stat-label{display:flex;justify-content:space-between;margin-bottom:3px}
+.bar-bg{height:5px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;transition:width .3s;border-radius:3px}
+.scene{flex:1;position:relative;overflow:hidden;transition:background .5s}
+.scene.home{background:radial-gradient(circle at 50% 35%,#162342,#0b1326 70%,#040814)}
+.scene.kitchen{background:radial-gradient(circle at 50% 35%,#1b365d,#0d203d 75%,#061021)}
+.scene.school{background:radial-gradient(circle at 50% 35%,#142d28,#0a1b18 75%,#040d0b)}
+.scene.street{background:linear-gradient(180deg,#050d24,#0e2657 65%,#1e3a8a 66%,#e0f2fe 67%,#bae6fd)}
+.scene.shop{background:radial-gradient(circle at 50% 35%,#291940,#160d24 75%,#090412)}
+.prop{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:12px;text-align:center}
+.prop-icon{font-size:26px;margin-bottom:2px}
+.prop-desk{left:10px;bottom:20px;width:100px;height:82px;border-color:rgba(251,191,36,.4)}
+.prop-bed{right:10px;bottom:20px;width:108px;height:82px;border-color:rgba(167,139,250,.4)}
+.prop-floor-bag{left:50%;transform:translateX(-50%);bottom:12px;background:rgba(14,165,233,.16);border:1px dashed #38bdf8;padding:5px 10px;font-size:11px}
+.prop-board{top:12px;left:50%;transform:translateX(-50%);width:86%;max-width:320px;background:#064e3b;border:4px solid #78350f;padding:8px}
+#meoviel{position:absolute;width:245px;height:255px;left:calc(50% - 122px);top:calc(46% - 127px);cursor:grab;z-index:10;touch-action:none;filter:drop-shadow(0 0 16px rgba(56,189,248,.7))}
+@keyframes floatW{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floating{animation:floatW 3.2s ease-in-out infinite}
+@keyframes swayL{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes swayR{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+.wing-l{transform-origin:96px 102px;animation:swayL 2.8s ease-in-out infinite}
+.wing-r{transform-origin:144px 102px;animation:swayR 2.8s ease-in-out infinite}
+.speech-bubble{position:absolute;top:-32px;left:50%;transform:translateX(-50%);background:rgba(10,18,38,.94);border:1px solid #38bdf8;color:#e0f2fe;padding:5px 12px;border-radius:14px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s;z-index:30}
+.speech-bubble.show{opacity:1}
+.controls-area{background:rgba(11,22,48,.92);border-top:1px solid rgba(125,211,252,.25);padding:8px;display:flex;flex-direction:column;gap:8px;z-index:20}
+.action-buttons{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.action-buttons::-webkit-scrollbar{display:none}
+.btn{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.btn:active{background:rgba(56,189,248,.35);transform:scale(.96)}
+.btn-gold{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.5);color:#fef08a}
+.nav-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.nav-btn{background:rgba(255,255,255,.05);border:1px solid transparent;color:#94a3b8;padding:6px 2px;border-radius:8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nav-btn.active{background:rgba(56,189,248,.2);border-color:#38bdf8;color:#fff;font-weight:700}
+.nav-icon{font-size:16px}
+.modal-overlay{position:fixed;inset:0;background:rgba(3,7,18,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-overlay.open{display:flex}
+.modal-card{background:#0f172a;border:1px solid #38bdf8;border-radius:16px;width:100%;max-width:380px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden}
+.modal-header{padding:12px 16px;background:rgba(56,189,248,.12);border-bottom:1px solid rgba(125,211,252,.25);display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#7dd3fc}
+.close-btn{background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer}
+.modal-body{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.list-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:10px 12px;border-radius:10px}
+.chat-messages{height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:82%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.4}
+.msg.bot{align-self:flex-start;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.35);color:#e0f2fe}
+.msg.user{align-self:flex-end;background:#0284c7;color:#fff}
+.chat-input-row{display:flex;gap:6px;margin-top:6px}
+.chat-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.25);border-radius:10px;padding:8px 12px;color:#fff;font-size:14px;outline:none}
+.snow-target{position:absolute;font-size:36px;cursor:pointer}
+.sleeping-zzz{position:absolute;top:8px;right:24px;font-size:20px;color:#bae6fd;font-weight:700;display:none}
 </style>
 </head>
 <body>
-
-  <!-- Top Stats -->
-  <div class="top-bar">
-    <div class="header-row">
-      <div class="pet-title">✨ Меовиель</div>
-      <div class="coins-badge">🪙 <span id="coins-val">50</span></div>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-item">
-        <div class="stat-label"><span>🥞 Сытость</span><span id="hunger-txt">80%</span></div>
-        <div class="bar-bg"><div class="bar-fill" id="hunger-bar" style="width:80%; background:#38bdf8;"></div></div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label"><span>💧 Вода</span><span id="thirst-txt">80%</span></div>
-        <div class="bar-bg"><div class="bar-fill" id="thirst-bar" style="width:80%; background:#0ea5e9;"></div></div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label"><span>💙 Счастье</span><span id="happy-txt">90%</span></div>
-        <div class="bar-bg"><div class="bar-fill" id="happy-bar" style="width:90%; background:#818cf8;"></div></div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label"><span>⚡ Энергия</span><span id="energy-txt">85%</span></div>
-        <div class="bar-bg"><div class="bar-fill" id="energy-bar" style="width:85%; background:#34d399;"></div></div>
-      </div>
-    </div>
+<div class="top-bar">
+  <div class="header-row">
+    <div class="pet-title">✨ Меовиель</div>
+    <div class="coins-badge">🪙 <span id="coins-val">50</span></div>
   </div>
-
-  <!-- Interactive Scene -->
-  <div class="scene home" id="scene">
-    <div id="env-props"></div>
-
-    <!-- Detailed Art-Matched Meoviel SVG (No Arms) -->
-    <div id="meoviel" class="floating">
-      <div class="speech-bubble" id="speech-bubble">Привет! ✨</div>
-      <div class="sleeping-zzz" id="zzz">Zzz... 💤</div>
-      <svg viewBox="0 0 240 250" width="100%" height="100%">
-        <defs>
-          <!-- Glowing Cyan-Blue Body Gradient -->
-          <radialGradient id="bodyCyan" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#a5f3fc"/>
-            <stop offset="45%" stop-color="#0ea5e9"/>
-            <stop offset="85%" stop-color="#1d4ed8"/>
-            <stop offset="100%" stop-color="#172554"/>
-          </radialGradient>
-          <!-- Deep Royal Blue to Ice White Wing Feathers -->
-          <linearGradient id="wingFeathers" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1e3a8a"/>
-            <stop offset="35%" stop-color="#2563eb"/>
-            <stop offset="72%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#f0f9ff"/>
-          </linearGradient>
-          <!-- Dark Starry Paws -->
-          <linearGradient id="pawGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="55%" stop-color="#1e3a8a"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-          <!-- Fluffy Fur Highlight -->
-          <linearGradient id="furHead" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#bae6fd"/>
-            <stop offset="50%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#1e40af"/>
-          </linearGradient>
-          <!-- Sparkling Star Pattern -->
-          <pattern id="starDust" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="6" r="1" fill="#ffffff" opacity="0.85"/>
-            <circle cx="16" cy="14" r="1.2" fill="#e0f2fe" opacity="0.9"/>
-            <circle cx="10" cy="20" r="0.8" fill="#ffffff" opacity="0.7"/>
-            <circle cx="20" cy="4" r="0.9" fill="#bae6fd" opacity="0.8"/>
-          </pattern>
-        </defs>
-
-        <!-- School Backpack (Only visible in School) -->
-        <g id="worn-backpack" style="display:none;">
-          <rect x="92" y="102" width="56" height="50" rx="14" fill="#0369a1" stroke="#bae6fd" stroke-width="2.5"/>
-          <path d="M 102 102 Q 120 88 138 102" fill="none" stroke="#7dd3fc" stroke-width="3"/>
-          <circle cx="120" cy="126" r="6" fill="#fbbf24"/>
-        </g>
-
-        <!-- Multi-Layered Fluffy Tail Sweeping Right -->
-        <g>
-          <path d="M 118 165 Q 158 175 196 168 Q 176 196 150 196 Q 178 206 190 212 Q 152 224 122 204 Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.2"/>
-          <path d="M 122 172 Q 155 182 184 180 Q 162 202 126 198 Z" fill="url(#starDust)"/>
-          <polygon points="168,186 170,191 175,191 171,194 173,199 168,196 163,199 165,194 161,191 166,191" fill="#fff"/>
-        </g>
-
-        <!-- Dark Blue Skirt/Hip Fluff Behind Legs -->
-        <path d="M 94 134 L 146 134 L 154 164 Q 120 172 86 164 Z" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
-        <!-- White Fluffy Hip Frills (from reference) -->
-        <path d="M 88 148 Q 76 152 78 162 Q 72 170 80 178 Q 78 186 88 186 Q 94 172 94 154 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.2"/>
-        <path d="M 152 148 Q 164 152 162 162 Q 168 170 160 178 Q 162 186 152 186 Q 146 172 146 154 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.2"/>
-
-        <!-- Torso & Legs (Strictly NO ARMS, Digitigrade Feline Paws) -->
-        <path d="M 104 98 L 136 98 L 142 138 L 150 185 L 154 226 Q 142 234 130 226 L 130 192 L 120 162 L 110 192 L 110 226 Q 98 234 86 226 L 90 185 L 98 138 Z" fill="url(#bodyCyan)" stroke="#7dd3fc" stroke-width="1.4"/>
-        <!-- Starry Sparkles Overlay on Body -->
-        <path d="M 104 98 L 136 98 L 142 138 L 150 185 L 154 226 Q 142 234 130 226 L 130 192 L 120 162 L 110 192 L 110 226 Q 98 234 86 226 L 90 185 L 98 138 Z" fill="url(#starDust)"/>
-        <!-- Dark Gradient Paws & Claws -->
-        <path d="M 88 205 L 110 205 L 110 226 Q 98 234 86 226 Z" fill="url(#pawGrad)"/>
-        <path d="M 130 205 L 152 205 L 154 226 Q 142 234 130 226 Z" fill="url(#pawGrad)"/>
-        <line x1="93" y1="222" x2="93" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
-        <line x1="102" y1="222" x2="102" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
-        <line x1="138" y1="222" x2="138" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
-        <line x1="147" y1="222" x2="147" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
-
-        <!-- Bright 4-Point Stars on Belly & Knees (exact from art) -->
-        <path d="M 120 130 L 122 137 L 129 139 L 122 141 L 120 148 L 118 141 L 111 139 L 118 137 Z" fill="#ffffff"/>
-        <path d="M 100 182 L 101.5 187 L 106.5 188.5 L 101.5 190 L 100 195 L 98.5 190 L 93.5 188.5 L 98.5 187 Z" fill="#ffffff"/>
-        <path d="M 140 182 L 141.5 187 L 146.5 188.5 L 141.5 190 L 140 195 L 138.5 190 L 133.5 188.5 L 138.5 187 Z" fill="#ffffff"/>
-
-        <!-- Large Detailed Drooping Left Wing -->
-        <g class="wing-l">
-          <path d="M 102 102 Q 66 72 48 96 Q 28 136 16 196 Q 26 198 32 180 Q 32 204 42 206 Q 48 184 52 172 Q 54 194 64 196 Q 68 172 72 158 Q 76 176 84 176 Q 92 145 102 118 Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.4"/>
-          <path d="M 102 102 Q 66 72 48 96 Q 28 136 16 196 Q 26 198 32 180 Q 32 204 42 206 Q 48 184 52 172 Q 54 194 64 196 Q 68 172 72 158 Q 76 176 84 176 Q 92 145 102 118 Z" fill="url(#starDust)"/>
-          <!-- Glowing Cyan Diamonds on Wing Shoulder -->
-          <polygon points="56,92 62,84 66,94 60,102" fill="#a5f3fc"/>
-          <polygon points="68,90 74,82 78,92 72,100" fill="#e0f2fe"/>
-          <polygon points="80,92 85,85 88,94 83,100" fill="#7dd3fc"/>
-        </g>
-
-        <!-- Large Detailed Drooping Right Wing -->
-        <g class="wing-r">
-          <path d="M 138 102 Q 174 72 192 96 Q 212 136 224 196 Q 214 198 208 180 Q 208 204 198 206 Q 192 184 188 172 Q 186 194 176 196 Q 172 172 168 158 Q 164 176 156 176 Q 148 145 138 118 Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.4"/>
-          <path d="M 138 102 Q 174 72 192 96 Q 212 136 224 196 Q 214 198 208 180 Q 208 204 198 206 Q 192 184 188 172 Q 186 194 176 196 Q 172 172 168 158 Q 164 176 156 176 Q 148 145 138 118 Z" fill="url(#starDust)"/>
-          <!-- Glowing Cyan Diamonds on Wing Shoulder -->
-          <polygon points="184,92 178,84 174,94 180,102" fill="#a5f3fc"/>
-          <polygon points="172,90 166,82 162,92 168,100" fill="#e0f2fe"/>
-          <polygon points="160,92 155,85 152,94 157,100" fill="#7dd3fc"/>
-        </g>
-
-        <!-- Chest Fluff & Pearl Star Necklace -->
-        <path d="M 96 96 L 106 116 L 114 108 L 120 122 L 126 108 L 134 116 L 144 96 Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
-        <path d="M 104 94 Q 120 103 136 94" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="2.5,2"/>
-        <circle cx="120" cy="100" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
-        <path d="M 120 93 L 121.5 98.5 L 127 100 L 121.5 101.5 L 120 107 L 118.5 101.5 L 113 100 L 118.5 98.5 Z" fill="#1d4ed8"/>
-
-        <!-- Fluffy Feline Head, Pointed Ears & Rich Hair Tufts -->
-        <!-- Ears -->
-        <polygon points="86,52 82,16 110,36" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
-        <polygon points="90,46 87,24 104,38" fill="#7dd3fc" opacity="0.6"/>
-        <polygon points="154,52 158,16 130,36" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
-        <polygon points="150,46 153,24 136,38" fill="#7dd3fc" opacity="0.6"/>
-
-        <!-- Main Face & Fluffy Cheek Fur -->
-        <path d="M 84 54 Q 74 64 82 72 Q 74 80 86 86 Q 94 94 120 94 Q 146 94 154 86 Q 166 80 158 72 Q 166 64 156 54 Q 144 34 120 34 Q 96 34 84 54 Z" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
-
-        <!-- Big Expressive Blue Anime Eyes -->
-        <g id="eyes-open">
-          <ellipse cx="104" cy="64" rx="8.5" ry="10" fill="#0f172a"/>
-          <ellipse cx="104" cy="65" rx="6.5" ry="7.5" fill="#2563eb"/>
-          <circle cx="101" cy="60" r="3.2" fill="#ffffff"/>
-          <circle cx="106" cy="68" r="1.8" fill="#bae6fd"/>
-
-          <ellipse cx="136" cy="64" rx="8.5" ry="10" fill="#0f172a"/>
-          <ellipse cx="136" cy="65" rx="6.5" ry="7.5" fill="#2563eb"/>
-          <circle cx="133" cy="60" r="3.2" fill="#ffffff"/>
-          <circle cx="138" cy="68" r="1.8" fill="#bae6fd"/>
-        </g>
-        <g id="eyes-closed" style="display:none;">
-          <path d="M 96 64 Q 104 71 112 64" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M 128 64 Q 136 71 144 64" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-
-        <!-- Fluffy Forehead Bangs Overlapping Eyes (just like the picture) -->
-        <path d="M 92 42 Q 104 30 120 38 Q 136 30 148 42 Q 142 54 134 52 Q 128 64 120 62 Q 112 64 106 52 Q 98 54 92 42 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>
-        <path d="M 112 40 Q 120 52 126 42" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-
-        <!-- Little Nose & Cute Mouth -->
-        <polygon points="118,74 122,74 120,77" fill="#0f172a"/>
-        <path d="M 116 81 Q 120 84 124 81" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </div>
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-label"><span>🥞 Сытость</span><span id="hunger-txt">80%</span></div><div class="bar-bg"><div class="bar-fill" id="hunger-bar" style="width:80%;background:#38bdf8"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>💧 Вода</span><span id="thirst-txt">80%</span></div><div class="bar-bg"><div class="bar-fill" id="thirst-bar" style="width:80%;background:#0ea5e9"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>💙 Счастье</span><span id="happy-txt">90%</span></div><div class="bar-bg"><div class="bar-fill" id="happy-bar" style="width:90%;background:#818cf8"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>⚡ Энергия</span><span id="energy-txt">85%</span></div><div class="bar-bg"><div class="bar-fill" id="energy-bar" style="width:85%;background:#34d399"></div></div></div>
   </div>
-
-  <!-- Action & Navigation Controls -->
-  <div class="controls-area">
-    <div class="action-buttons" id="action-buttons"></div>
-    <div class="nav-bar">
-      <button class="nav-btn active" onclick="setLocation('home', this)"><span class="nav-icon">🏠</span>Дом</button>
-      <button class="nav-btn" onclick="setLocation('kitchen', this)"><span class="nav-icon">🥞</span>Кухня</button>
-      <button class="nav-btn" onclick="setLocation('school', this)"><span class="nav-icon">🏫</span>Школа</button>
-      <button class="nav-btn" onclick="setLocation('street', this)"><span class="nav-icon">❄️</span>Улица</button>
-      <button class="nav-btn" onclick="setLocation('shop', this)"><span class="nav-icon">🛍️</span>Магазин</button>
-      <button class="nav-btn" onclick="openChat()"><span class="nav-icon">💬</span>Чат</button>
-    </div>
+</div>
+<div class="scene home" id="scene">
+  <div id="env-props"></div>
+  <div id="meoviel" class="floating">
+    <div class="speech-bubble" id="speech-bubble">Привет! ✨</div>
+    <div class="sleeping-zzz" id="zzz">Zzz... 💤</div>
+    <svg viewBox="0 0 240 250" width="100%" height="100%">
+      <defs>
+        <radialGradient id="bodyCyan" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#a5f3fc"/><stop offset="45%" stop-color="#0ea5e9"/><stop offset="85%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#172554"/></radialGradient>
+        <linearGradient id="wingFeathers" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="35%" stop-color="#2563eb"/><stop offset="72%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#f0f9ff"/></linearGradient>
+        <linearGradient id="pawGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+        <linearGradient id="furHead" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e40af"/></linearGradient>
+        <pattern id="starDust" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1" fill="#fff" opacity=".85"/><circle cx="16" cy="14" r="1.2" fill="#e0f2fe" opacity=".9"/><circle cx="10" cy="20" r=".8" fill="#fff" opacity=".7"/></pattern>
+      </defs>
+      <g id="worn-backpack" style="display:none"><rect x="92" y="102" width="56" height="50" rx="14" fill="#0369a1" stroke="#bae6fd" stroke-width="2.5"/><path d="M102 102Q120 88 138 102" fill="none" stroke="#7dd3fc" stroke-width="3"/><circle cx="120" cy="126" r="6" fill="#fbbf24"/></g>
+      <path d="M118 165Q158 175 196 168Q176 196 150 196Q178 206 190 212Q152 224 122 204Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.2"/>
+      <polygon points="168,186 170,191 175,191 171,194 173,199 168,196 163,199 165,194 161,191 166,191" fill="#fff"/>
+      <path d="M94 134L146 134L154 164Q120 172 86 164Z" fill="#172554" stroke="#38bdf8"/>
+      <path d="M88 148Q76 152 78 162Q72 170 80 178Q78 186 88 186Q94 172 94 154Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.2"/>
+      <path d="M152 148Q164 152 162 162Q168 170 160 178Q162 186 152 186Q146 172 146 154Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.2"/>
+      <path d="M104 98L136 98L142 138L150 185L154 226Q142 234 130 226L130 192L120 162L110 192L110 226Q98 234 86 226L90 185L98 138Z" fill="url(#bodyCyan)" stroke="#7dd3fc" stroke-width="1.4"/>
+      <path d="M104 98L136 98L142 138L150 185L154 226Q142 234 130 226L130 192L120 162L110 192L110 226Q98 234 86 226L90 185L98 138Z" fill="url(#starDust)"/>
+      <path d="M88 205L110 205L110 226Q98 234 86 226Z" fill="url(#pawGrad)"/>
+      <path d="M130 205L152 205L154 226Q142 234 130 226Z" fill="url(#pawGrad)"/>
+      <line x1="93" y1="222" x2="93" y2="230" stroke="#bae6fd" stroke-width="1.4"/><line x1="102" y1="222" x2="102" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
+      <line x1="138" y1="222" x2="138" y2="230" stroke="#bae6fd" stroke-width="1.4"/><line x1="147" y1="222" x2="147" y2="230" stroke="#bae6fd" stroke-width="1.4"/>
+      <path d="M120 130L122 137L129 139L122 141L120 148L118 141L111 139L118 137Z" fill="#fff"/>
+      <path d="M100 182L101.5 187L106.5 188.5L101.5 190L100 195L98.5 190L93.5 188.5L98.5 187Z" fill="#fff"/>
+      <path d="M140 182L141.5 187L146.5 188.5L141.5 190L140 195L138.5 190L133.5 188.5L138.5 187Z" fill="#fff"/>
+      <g class="wing-l">
+        <path d="M102 102Q66 72 48 96Q28 136 16 196Q26 198 32 180Q32 204 42 206Q48 184 52 172Q54 194 64 196Q68 172 72 158Q76 176 84 176Q92 145 102 118Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.4"/>
+        <path d="M102 102Q66 72 48 96Q28 136 16 196Q26 198 32 180Q32 204 42 206Q48 184 52 172Q54 194 64 196Q68 172 72 158Q76 176 84 176Q92 145 102 118Z" fill="url(#starDust)"/>
+        <polygon points="56,92 62,84 66,94 60,102" fill="#a5f3fc"/><polygon points="68,90 74,82 78,92 72,100" fill="#e0f2fe"/><polygon points="80,92 85,85 88,94 83,100" fill="#7dd3fc"/>
+      </g>
+      <g class="wing-r">
+        <path d="M138 102Q174 72 192 96Q212 136 224 196Q214 198 208 180Q208 204 198 206Q192 184 188 172Q186 194 176 196Q172 172 168 158Q164 176 156 176Q148 145 138 118Z" fill="url(#wingFeathers)" stroke="#7dd3fc" stroke-width="1.4"/>
+        <path d="M138 102Q174 72 192 96Q212 136 224 196Q214 198 208 180Q208 204 198 206Q192 184 188 172Q186 194 176 196Q172 172 168 158Q164 176 156 176Q148 145 138 118Z" fill="url(#starDust)"/>
+        <polygon points="184,92 178,84 174,94 180,102" fill="#a5f3fc"/><polygon points="172,90 166,82 162,92 168,100" fill="#e0f2fe"/><polygon points="160,92 155,85 152,94 157,100" fill="#7dd3fc"/>
+      </g>
+      <path d="M96 96L106 116L114 108L120 122L126 108L134 116L144 96Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+      <path d="M104 94Q120 103 136 94" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2.5,2"/>
+      <circle cx="120" cy="100" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+      <polygon points="86,52 82,16 110,36" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
+      <polygon points="154,52 158,16 130,36" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
+      <path d="M84 54Q74 64 82 72Q74 80 86 86Q94 94 120 94Q146 94 154 86Q166 80 158 72Q166 64 156 54Q144 34 120 34Q96 34 84 54Z" fill="url(#furHead)" stroke="#bae6fd" stroke-width="1.4"/>
+      <g id="eyes-open">
+        <ellipse cx="104" cy="64" rx="8.5" ry="10" fill="#0f172a"/><ellipse cx="104" cy="65" rx="6.5" ry="7.5" fill="#2563eb"/><circle cx="101" cy="60" r="3.2" fill="#fff"/><circle cx="106" cy="68" r="1.8" fill="#bae6fd"/>
+        <ellipse cx="136" cy="64" rx="8.5" ry="10" fill="#0f172a"/><ellipse cx="136" cy="65" rx="6.5" ry="7.5" fill="#2563eb"/><circle cx="133" cy="60" r="3.2" fill="#fff"/><circle cx="138" cy="68" r="1.8" fill="#bae6fd"/>
+      </g>
+      <g id="eyes-closed" style="display:none"><path d="M96 64Q104 71 112 64" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/><path d="M128 64Q136 71 144 64" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/></g>
+      <path d="M92 42Q104 30 120 38Q136 30 148 42Q142 54 134 52Q128 64 120 62Q112 64 106 52Q98 54 92 42Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>
+      <polygon points="118,74 122,74 120,77" fill="#0f172a"/>
+      <path d="M116 81Q120 84 124 81" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
   </div>
-
-  <!-- Universal Modal -->
-  <div class="modal-overlay" id="modal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <span id="modal-title">Окно</span>
-        <button class="close-btn" onclick="closeModal()">✕</button>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
+</div>
+<div class="controls-area">
+  <div class="action-buttons" id="action-buttons"></div>
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="setLocation('home',this)"><span class="nav-icon">🏠</span>Дом</button>
+    <button class="nav-btn" onclick="setLocation('kitchen',this)"><span class="nav-icon">🥞</span>Кухня</button>
+    <button class="nav-btn" onclick="setLocation('school',this)"><span class="nav-icon">🏫</span>Школа</button>
+    <button class="nav-btn" onclick="setLocation('street',this)"><span class="nav-icon">❄️</span>Улица</button>
+    <button class="nav-btn" onclick="setLocation('shop',this)"><span class="nav-icon">🛍️</span>Магазин</button>
+    <button class="nav-btn" onclick="openChat()"><span class="nav-icon">💬</span>Чат</button>
   </div>
-
+</div>
+<div class="modal-overlay" id="modal">
+  <div class="modal-card">
+    <div class="modal-header"><span id="modal-title">Окно</span><button class="close-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
 <script>
-  const defaultState = {
-    coins: 50,
-    hunger: 80,
-    thirst: 80,
-    happy: 90,
-    energy: 85,
-    backpack: [
-      { id: 'pancake', name: '🥞 Тёплые блинчики', hunger: 25, thirst: 0, happy: 10 },
-      { id: 'yogurt', name: '🥛 Черничный йогурт', hunger: 12, thirst: 22, happy: 8 }
-    ],
-    grades: [
-      { subject: 'Математика', grade: 5 },
-      { subject: 'Магия крыльев', grade: 5 }
-    ],
-    scheduleIdx: 0,
-    chatHistory: [
-      { sender: 'bot', text: 'Привет! Я Меовиель ✨ Так рад, что ты со мной! Погладь меня или пойдём погуляем?' }
-    ],
-    lastVisit: Date.now()
-  };
-
-  let state = JSON.parse(localStorage.getItem('meoviel_save_v1')) || defaultState;
-  let currentLoc = 'home';
-  let isSleeping = false;
-  let snowballScore = 0;
-  let snowballTimer = null;
-
-  const subjects = ['Математика', 'Рисование звёзд', 'Магия крыльев', 'Чтение'];
-
-  function saveGame() {
-    state.lastVisit = Date.now();
-    localStorage.setItem('meoviel_save_v1', JSON.stringify(state));
+const defSt={coins:50,hunger:80,thirst:80,happy:90,energy:85,backpack:[{name:'🥞 Тёплые блинчики',hunger:25,thirst:0,happy:10},{name:'🥛 Черничный йогурт',hunger:12,thirst:22,happy:8}],grades:[{subject:'Математика',grade:5},{subject:'Магия крыльев',grade:5}],scheduleIdx:0,chatHistory:[{sender:'bot',text:'Привет! Я Меовиель ✨ Так рад, что ты со мной!'}],lastVisit:Date.now()};
+let state=JSON.parse(localStorage.getItem('meoviel_save_v2'))||defSt;
+let currentLoc='home',isSleeping=false,snowballScore=0,snowballTimer=null,bubbleTimeout;
+const subjects=['Математика','Рисование звёзд','Магия крыльев','Чтение'];
+function saveGame(){state.lastVisit=Date.now();localStorage.setItem('meoviel_save_v2',JSON.stringify(state));}
+function checkOffline(){
+  const mins=Math.floor((Date.now()-(state.lastVisit||Date.now()))/60000);
+  if(mins>=2){
+    state.coins+=15;state.grades.push({subject:'Домашка (офлайн)',grade:5});
+    const note='Пока тебя не было ('+mins+' мин.), я сделал домашку и получил 5 (+15 🪙)!';
+    state.chatHistory.push({sender:'bot',text:note});saveGame();
+    openModal('💌 Записка от Меовиеля','<div style="text-align:center"><p>'+note+'</p><button class="btn" onclick="closeModal()">Обнять 💙</button></div>');
   }
-
-  function checkOfflineActivity() {
-    const now = Date.now();
-    const diffMinutes = Math.floor((now - (state.lastVisit || now)) / 60000);
-    if (diffMinutes >= 2) {
-      const activities = [
-        'сделал домашнее задание по математике и получил пятёрку (+15 🪙)!',
-        'полюбовался звёздами из окна и немного отдохнул (+10 энергии).',
-        'потренировался взмахивать крылышками и нашёл на подоконнике 10 монеток!',
-        'аккуратно сложил учебники в рюкзачок и очень ждал твоего возвращения 💙'
-      ];
-      const act = activities[Math.floor(Math.random() * activities.length)];
-      if (act.includes('пятёрку')) {
-        state.grades.push({ subject: 'Домашка (офлайн)', grade: 5 });
-        state.coins += 15;
-      } else if (act.includes('монеток')) {
-        state.coins += 10;
-      } else {
-        state.energy = Math.min(100, state.energy + 10);
-      }
-      const note = `Пока тебя не было (${diffMinutes} мин.), я ${act}`;
-      state.chatHistory.push({ sender: 'bot', text: note });
-      saveGame();
-      setTimeout(() => {
-        openModal('💌 Записка от Меовиеля', `
-          <div style="text-align:center; padding:8px;">
-            <div style="font-size:36px; margin-bottom:8px;">✨🦊✨</div>
-            <p style="font-size:14px; line-height:1.5; color:#e0f2fe;">${note}</p>
-            <button class="btn" style="margin-top:10px; width:100%;" onclick="closeModal()">Обнять Меовиеля 💙</button>
-          </div>
-        `);
-      }, 400);
-    }
+}
+function updateUI(){
+  state.hunger=Math.max(0,Math.min(100,state.hunger));state.thirst=Math.max(0,Math.min(100,state.thirst));
+  state.happy=Math.max(0,Math.min(100,state.happy));state.energy=Math.max(0,Math.min(100,state.energy));
+  document.getElementById('coins-val').textContent=state.coins;
+  document.getElementById('hunger-txt').textContent=state.hunger+'%';document.getElementById('hunger-bar').style.width=state.hunger+'%';
+  document.getElementById('thirst-txt').textContent=state.thirst+'%';document.getElementById('thirst-bar').style.width=state.thirst+'%';
+  document.getElementById('happy-txt').textContent=state.happy+'%';document.getElementById('happy-bar').style.width=state.happy+'%';
+  document.getElementById('energy-txt').textContent=state.energy+'%';document.getElementById('energy-bar').style.width=state.energy+'%';
+  saveGame();
+}
+function say(t){
+  const b=document.getElementById('speech-bubble');b.textContent=t;b.classList.add('show');
+  clearTimeout(bubbleTimeout);bubbleTimeout=setTimeout(()=>b.classList.remove('show'),2800);
+}
+const petEl=document.getElementById('meoviel');
+let isDrag=false,sX,sY,oX,oY,moved=false;
+petEl.addEventListener('pointerdown',e=>{isDrag=true;moved=false;petEl.classList.remove('floating');sX=e.clientX;sY=e.clientY;oX=petEl.offsetLeft;oY=petEl.offsetTop;petEl.setPointerCapture(e.pointerId);});
+petEl.addEventListener('pointermove',e=>{
+  if(!isDrag)return;const dx=e.clientX-sX,dy=e.clientY-sY;if(Math.abs(dx)>5||Math.abs(dy)>5)moved=true;
+  const sc=document.getElementById('scene');
+  petEl.style.left=Math.max(-20,Math.min(sc.clientWidth-petEl.clientWidth+20,oX+dx))+'px';
+  petEl.style.top=Math.max(0,Math.min(sc.clientHeight-petEl.clientHeight+10,oY+dy))+'px';
+});
+petEl.addEventListener('pointerup',e=>{
+  if(!isDrag)return;isDrag=false;petEl.classList.add('floating');petEl.releasePointerCapture(e.pointerId);
+  if(!moved){petMeoviel();}else if(currentLoc==='home'){
+    const pr=petEl.getBoundingClientRect(),d=document.getElementById('prop-desk'),b=document.getElementById('prop-bed');
+    if(d&&ov(pr,d.getBoundingClientRect()))doHomework();else if(b&&ov(pr,b.getBoundingClientRect()))toggleSleep(true);
   }
-
-  function updateStatsUI() {
-    state.hunger = Math.max(0, Math.min(100, state.hunger));
-    state.thirst = Math.max(0, Math.min(100, state.thirst));
-    state.happy = Math.max(0, Math.min(100, state.happy));
-    state.energy = Math.max(0, Math.min(100, state.energy));
-
-    document.getElementById('coins-val').textContent = state.coins;
-    document.getElementById('hunger-txt').textContent = state.hunger + '%';
-    document.getElementById('hunger-bar').style.width = state.hunger + '%';
-    document.getElementById('thirst-txt').textContent = state.thirst + '%';
-    document.getElementById('thirst-bar').style.width = state.thirst + '%';
-    document.getElementById('happy-txt').textContent = state.happy + '%';
-    document.getElementById('happy-bar').style.width = state.happy + '%';
-    document.getElementById('energy-txt').textContent = state.energy + '%';
-    document.getElementById('energy-bar').style.width = state.energy + '%';
-    saveGame();
+});
+function ov(r1,r2){return!(r1.right<r2.left||r1.left>r2.right||r1.bottom<r2.top||r1.top>r2.bottom);}
+function setLocation(loc,btn){
+  if(isSleeping&&loc!=='home')toggleSleep(false);
+  clearInterval(snowballTimer);document.querySelectorAll('.snow-target').forEach(e=>e.remove());
+  currentLoc=loc;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+  document.getElementById('scene').className='scene '+loc;
+  document.getElementById('worn-backpack').style.display=(loc==='school')?'block':'none';
+  const props=document.getElementById('env-props'),acts=document.getElementById('action-buttons');
+  props.innerHTML='';acts.innerHTML='';
+  petEl.style.left='calc(50% - 122px)';petEl.style.top=(loc==='school')?'calc(54% - 115px)':'calc(45% - 125px)';
+  if(loc==='home'){
+    props.innerHTML='<div class="prop prop-desk" id="prop-desk" onclick="doHomework()"><div class="prop-icon">🪔📚</div><div>Стол (Уроки)</div></div><div class="prop prop-floor-bag" onclick="openBackpack()"><div>🎒 Рюкзак ('+state.backpack.length+')</div></div><div class="prop prop-bed" id="prop-bed" onclick="toggleSleep()"><div class="prop-icon">🛏️✨</div><div>Кровать</div></div>';
+    acts.innerHTML='<button class="btn" onclick="petMeoviel()">✋ Погладить</button><button class="btn" onclick="doHomework()">📝 Уроки</button><button class="btn" onclick="toggleSleep()">🛏️ '+(isSleeping?'Разбудить':'Спать')+'</button><button class="btn" onclick="openBackpack()">🎒 Рюкзак</button>';
+  }else if(loc==='kitchen'){
+    props.innerHTML='<div class="prop" style="top:14px;left:50%;transform:translateX(-50%);width:80%"><div style="font-weight:700;color:#7dd3fc">🍽️ Кухня Меовиеля</div></div>';
+    acts.innerHTML='<button class="btn" onclick="feedK(1)">🥞 Блины</button><button class="btn" onclick="feedK(2)">🥛 Йогурт</button><button class="btn" onclick="feedK(3)">💧 Вода</button><button class="btn" onclick="openBackpack()">🎒 Из рюкзака</button>';
+  }else if(loc==='school'){
+    const s=subjects[state.scheduleIdx%subjects.length];
+    props.innerHTML='<div class="prop prop-board" onclick="boardTask()"><div style="font-size:11px;color:#a7f3d0">Урок: <b>'+s+'</b></div><div style="font-size:13px;font-weight:700;margin-top:3px">🧑‍🏫 Нажми для ответа у доски!</div></div>';
+    acts.innerHTML='<button class="btn" onclick="boardTask()">📐 К доске!</button><button class="btn" onclick="openBackpack()">🔔 Переменка</button><button class="btn btn-gold" onclick="openDiary()">📓 Дневник</button><button class="btn" onclick="state.scheduleIdx++;setLocation(\'school\')">⏭️ След. урок</button>';
+    say('Я надел рюкзачок и готов учиться! 🎒');
+  }else if(loc==='street'){
+    props.innerHTML='<div class="prop" style="top:14px;left:14px">❄️ Снежная полянка</div>';
+    acts.innerHTML='<button class="btn" onclick="walkSt()">🐾 Погулять</button><button class="btn" onclick="startSnow()">⛄ Снежки</button><button class="btn" onclick="petMeoviel()">✋ Погладить</button>';
+    say('Поиграем на улице? ❄️');
+  }else if(loc==='shop'){
+    props.innerHTML='<div class="prop" style="top:14px;left:50%;transform:translateX(-50%);width:85%"><div style="font-weight:700;color:#e9d5ff">🛍️ Магазин вкусняшек</div></div>';
+    acts.innerHTML='<button class="btn btn-gold" onclick="openShop()">🛒 Витрина</button><button class="btn" onclick="openBackpack()">🎒 Рюкзак</button>';
+    openShop();
   }
-
-  let bubbleTimeout;
-  function say(text) {
-    const b = document.getElementById('speech-bubble');
-    b.textContent = text;
-    b.classList.add('show');
-    clearTimeout(bubbleTimeout);
-    bubbleTimeout = setTimeout(() => b.classList.remove('show'), 2800);
-  }
-
-  const petEl = document.getElementById('meoviel');
-  let isDragging = false, startX, startY, origX, origY, hasMoved = false;
-
-  petEl.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    hasMoved = false;
-    petEl.classList.remove('floating');
-    startX = e.clientX;
-    startY = e.clientY;
-    origX = petEl.offsetLeft;
-    origY = petEl.offsetTop;
-    petEl.setPointerCapture(e.pointerId);
-  });
-
-  petEl.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) hasMoved = true;
-    const scene = document.getElementById('scene');
-    const newX = Math.max(-20, Math.min(scene.clientWidth - petEl.clientWidth + 20, origX + dx));
-    const newY = Math.max(0, Math.min(scene.clientHeight - petEl.clientHeight + 10, origY + dy));
-    petEl.style.left = newX + 'px';
-    petEl.style.top = newY + 'px';
-  });
-
-  petEl.addEventListener('pointerup', (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    petEl.classList.add('floating');
-    petEl.releasePointerCapture(e.pointerId);
-
-    if (!hasMoved) {
-      petMeoviel();
-    } else if (currentLoc === 'home') {
-      checkDropZones();
-    }
-  });
-
-  function checkDropZones() {
-    const petRect = petEl.getBoundingClientRect();
-    const desk = document.getElementById('prop-desk');
-    const bed = document.getElementById('prop-bed');
-    if (desk && isOverlapping(petRect, desk.getBoundingClientRect())) {
-      doHomework();
-    } else if (bed && isOverlapping(petRect, bed.getBoundingClientRect())) {
-      toggleSleep(true);
-    }
-  }
-
-  function isOverlapping(r1, r2) {
-    return !(r1.right < r2.left || r1.left > r2.right || r1.bottom < r2.top || r1.top > r2.bottom);
-  }
-
-  function setLocation(loc, btnEl) {
-    if (isSleeping && loc !== 'home') toggleSleep(false);
-    stopSnowballs();
-    currentLoc = loc;
-
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-
-    const scene = document.getElementById('scene');
-    scene.className = 'scene ' + loc;
-
-    document.getElementById('worn-backpack').style.display = (loc === 'school') ? 'block' : 'none';
-
-    const propsEl = document.getElementById('env-props');
-    const actionsEl = document.getElementById('action-buttons');
-    propsEl.innerHTML = '';
-    actionsEl.innerHTML = '';
-
-    petEl.style.left = 'calc(50% - 122px)';
-    petEl.style.top = (loc === 'school') ? 'calc(54% - 115px)' : 'calc(45% - 125px)';
-
-    if (loc === 'home') {
-      propsEl.innerHTML = `
-        <div class="prop prop-desk" id="prop-desk" onclick="doHomework()">
-          <div class="prop-icon">🪔📚</div>
-          <div>Стол (Уроки)</div>
-        </div>
-        <div class="prop prop-floor-bag" onclick="openBackpack()">
-          <div>🎒 Рюкзак (${state.backpack.length})</div>
-        </div>
-        <div class="prop prop-bed" id="prop-bed" onclick="toggleSleep()">
-          <div class="prop-icon">🛏️✨</div>
-          <div>Кровать</div>
-        </div>
-      `;
-      actionsEl.innerHTML = `
-        <button class="btn" onclick="petMeoviel()">✋ Погладить</button>
-        <button class="btn" onclick="doHomework()">📝 Делать уроки</button>
-        <button class="btn" onclick="toggleSleep()">🛏️ ${isSleeping ? 'Разбудить' : 'Спать'}</button>
-        <button class="btn" onclick="openBackpack()">🎒 Рюкзак</button>
-      `;
-    } else if (loc === 'kitchen') {
-      propsEl.innerHTML = `
-        <div class="prop" style="top:14px; left:50%; transform:translateX(-50%); width:80%;">
-          <div style="font-weight:700; color:#7dd3fc;">🍽️ Уютная кухня Меовиеля</div>
-        </div>
-      `;
-      actionsEl.innerHTML = `
-        <button class="btn" onclick="feedKitchen('pancakes')">🥞 Покормить блинами</button>
-        <button class="btn" onclick="feedKitchen('yogurt')">🥛 Дать йогурт</button>
-        <button class="btn" onclick="feedKitchen('water')">💧 Попоить водой</button>
-        <button class="btn" onclick="openBackpack()">🎒 Еда из рюкзака</button>
-      `;
-    } else if (loc === 'school') {
-      const subj = subjects[state.scheduleIdx % subjects.length];
-      propsEl.innerHTML = `
-        <div class="prop prop-board" onclick="boardTask()">
-          <div style="font-size:11px; color:#a7f3d0;">Урок: <b>${subj}</b></div>
-          <div style="font-size:13px; font-weight:700; margin-top:3px;">🧑‍🏫 Нажми, чтобы ответить у доски!</div>
-        </div>
-      `;
-      actionsEl.innerHTML = `
-        <button class="btn" onclick="boardTask()">📐 К доске!</button>
-        <button class="btn" onclick="schoolBreak()">🔔 Переменка (Перекус)</button>
-        <button class="btn btn-gold" onclick="openDiary()">📓 Дневник</button>
-        <button class="btn" onclick="nextLesson()">⏭️ След. урок</button>
-      `;
-      say('Я надел рюкзачок и готов учиться! 🎒');
-    } else if (loc === 'street') {
-      propsEl.innerHTML = `
-        <div class="prop" style="top:14px; left:14px;">
-          <div id="snow-hud">❄️ Снежная полянка</div>
-        </div>
-      `;
-      actionsEl.innerHTML = `
-        <button class="btn" onclick="walkStreet()">🐾 Погулять</button>
-        <button class="btn" onclick="startSnowballs()">⛄ Играть в снежки</button>
-        <button class="btn" onclick="petMeoviel()">✋ Погладить</button>
-      `;
-      say('Как красиво на улице! Поиграем? ❄️');
-    } else if (loc === 'shop') {
-      propsEl.innerHTML = `
-        <div class="prop" style="top:14px; left:50%; transform:translateX(-50%); width:85%;">
-          <div style="font-weight:700; color:#e9d5ff;">🛍️ Магазин вкусняшек</div>
-          <div style="font-size:11px; opacity:0.8;">Покупки сразу кладутся в рюкзачок!</div>
-        </div>
-      `;
-      actionsEl.innerHTML = `
-        <button class="btn btn-gold" onclick="openShop()">🛒 Открыть витрину</button>
-        <button class="btn" onclick="openBackpack()">🎒 Проверить рюкзак</button>
-      `;
-      openShop();
-    }
-  }
-
-  function petMeoviel() {
-    if (isSleeping) { say('Мрр... я сплю 💤'); return; }
-    state.happy += 8;
-    updateStatsUI();
-    say('Мур-мур! Крылышки сияют от радости ✨💙');
-  }
-
-  function toggleSleep(forceSleep) {
-    isSleeping = (typeof forceSleep === 'boolean') ? forceSleep : !isSleeping;
-    document.getElementById('eyes-open').style.display = isSleeping ? 'none' : 'block';
-    document.getElementById('eyes-closed').style.display = isSleeping ? 'block' : 'none';
-    document.getElementById('zzz').style.display = isSleeping ? 'block' : 'none';
-    if (isSleeping) {
-      state.energy += 25;
-      say('Спокойной ночи... Zzz 💤');
-    } else {
-      say('Я выспался и полон сил! ✨');
-    }
-    updateStatsUI();
-    setLocation('home');
-  }
-
-  function feedKitchen(type) {
-    if (type === 'pancakes') {
-      state.hunger += 25;
-      state.happy += 10;
-      say('Ммм, румяные блинчики! Объедение! 🥞✨');
-    } else if (type === 'yogurt') {
-      state.hunger += 12;
-      state.thirst += 20;
-      state.happy += 8;
-      say('Нежный йогурт, спасибо! 🥛💙');
-    } else if (type === 'water') {
-      state.thirst += 30;
-      say('Свежая водичка! Буль-буль 💧');
-    }
-    updateStatsUI();
-  }
-
-  function doHomework() {
-    if (isSleeping) toggleSleep(false);
-    if (state.energy < 15) { say('Я устал, давай сначала поспим 💤'); return; }
-    state.energy -= 12;
-    state.happy += 5;
-    state.coins += 10;
-    state.grades.push({ subject: 'Домашка', grade: 5 });
-    updateStatsUI();
-    say('Домашка готова! Получил 5 и +10 монеток! 📚🪙');
-  }
-
-  function boardTask() {
-    const a = Math.floor(Math.random() * 9) + 2;
-    const b = Math.floor(Math.random() * 9) + 2;
-    const ans = a + b;
-    const wrong1 = ans + 2;
-    const wrong2 = ans - 1;
-    const options = [ans, wrong1, wrong2].sort(() => Math.random() - 0.5);
-    const subj = subjects[state.scheduleIdx % subjects.length];
-
-    openModal(`📐 Задание у доски (${subj})`, `
-      <p style="font-size:15px; text-align:center;">Помоги Меовиелю решить пример у доски:<br><b style="font-size:22px; color:#38bdf8;">${a} + ${b} = ?</b></p>
-      <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
-        ${options.map(opt => `<button class="btn" style="font-size:18px; padding:10px 20px;" onclick="answerBoard(${opt === ans})">${opt}</button>`).join('')}
-      </div>
-    `);
-  }
-
-  function answerBoard(isCorrect) {
-    closeModal();
-    const subj = subjects[state.scheduleIdx % subjects.length];
-    if (isCorrect) {
-      state.grades.push({ subject: subj, grade: 5 });
-      state.coins += 20;
-      state.happy += 12;
-      state.energy -= 10;
-      say('Ура! Пятёрка у доски и +20 монеток! 🎉🪙');
-    } else {
-      state.grades.push({ subject: subj, grade: 4 });
-      state.coins += 5;
-      say('Почти угадал! Поставили 4, в следующий раз точно будет 5 💙');
-    }
-    updateStatsUI();
-  }
-
-  function nextLesson() {
-    state.scheduleIdx++;
-    setLocation('school');
-    say(`Начался урок: ${subjects[state.scheduleIdx % subjects.length]}! 📖`);
-  }
-
-  function schoolBreak() {
-    say('Переменка! Время достать вкусняшку из рюкзачка 🎒');
-    openBackpack();
-  }
-
-  function openDiary() {
-    const rows = state.grades.slice().reverse().map(g => `
-      <div class="list-item">
-        <span>📘 ${g.subject}</span>
-        <span style="font-weight:800; color:${g.grade === 5 ? '#34d399' : '#fbbf24'}; font-size:16px;">${g.grade} ${g.grade === 5 ? '(+🪙)' : ''}</span>
-      </div>
-    `).join('');
-    openModal('📓 Школьный дневник Меовиеля', rows || '<p>Пока оценок нет.</p>');
-  }
-
-  const shopCatalog = [
-    { id: 'pancake', name: '🥞 Сладкие блинчики', price: 15, hunger: 25, thirst: 0, happy: 10 },
-    { id: 'yogurt', name: '🥛 Ягодный йогурт', price: 12, hunger: 12, thirst: 22, happy: 8 },
-    { id: 'juice', name: '🧃 Небесный сок', price: 10, hunger: 5, thirst: 30, happy: 10 },
-    { id: 'star_cake', name: '🍰 Звёздный тортик', price: 25, hunger: 35, thirst: 5, happy: 25 },
-    { id: 'apple', name: '🍏 Хрустящее яблоко', price: 8, hunger: 15, thirst: 10, happy: 5 }
-  ];
-
-  function openShop() {
-    const itemsHtml = shopCatalog.map((item, idx) => `
-      <div class="list-item">
-        <div>
-          <div style="font-weight:700;">${item.name}</div>
-          <div style="font-size:11px; opacity:0.75;">+${item.hunger} сыт. / +${item.thirst} вода / +${item.happy} счаст.</div>
-        </div>
-        <button class="btn btn-gold" onclick="buyItem(${idx})">🪙 ${item.price}</button>
-      </div>
-    `).join('');
-    openModal('🛍️ Магазин продуктов', itemsHtml);
-  }
-
-  function buyItem(idx) {
-    const item = shopCatalog[idx];
-    if (state.coins < item.price) {
-      alert('Не хватает монеток! Реши задачку у доски или сделай уроки, чтобы заработать 🪙');
-      return;
-    }
-    state.coins -= item.price;
-    state.backpack.push({ ...item });
-    updateStatsUI();
-    say(`Купили ${item.name}! Положил в рюкзачок 🎒`);
-    if (currentLoc === 'home') setLocation('home');
-  }
-
-  function openBackpack() {
-    if (state.backpack.length === 0) {
-      openModal('🎒 Рюкзачок Меовиеля', '<p style="text-align:center; opacity:0.8;">В рюкзачке пока пусто. Загляни в магазин за вкусняшками!</p>');
-      return;
-    }
-    const itemsHtml = state.backpack.map((item, idx) => `
-      <div class="list-item">
-        <span>${item.name}</span>
-        <button class="btn" onclick="eatFromBackpack(${idx})">Съесть / Выпить</button>
-      </div>
-    `).join('');
-    openModal(`🎒 Рюкзачок (${state.backpack.length} шт.)`, itemsHtml);
-  }
-
-  function eatFromBackpack(idx) {
-    const item = state.backpack[idx];
-    state.backpack.splice(idx, 1);
-    state.hunger += item.hunger;
-    state.thirst += item.thirst;
-    state.happy += item.happy;
-    updateStatsUI();
-    closeModal();
-    if (currentLoc === 'home') setLocation('home');
-    say(`Вкуснятина! Съел ${item.name} 😋✨`);
-  }
-
-  function walkStreet() {
-    state.happy += 12;
-    state.energy -= 8;
-    const foundCoins = Math.random() > 0.45 ? Math.floor(Math.random() * 8) + 3 : 0;
-    if (foundCoins > 0) {
-      state.coins += foundCoins;
-      say(`На прогулке я нашёл ${foundCoins} монеток в снегу! ❄️🪙`);
-    } else {
-      say('Как здорово расправить крылья на свежем воздухе! 💙');
-    }
-    updateStatsUI();
-  }
-
-  function startSnowballs() {
-    stopSnowballs();
-    snowballScore = 0;
-    say('Лови снежки! Нажимай на них! ⛄');
-    snowballTimer = setInterval(() => {
-      if (currentLoc !== 'street') { stopSnowballs(); return; }
-      const scene = document.getElementById('scene');
-      const sb = document.createElement('div');
-      sb.className = 'snow-target';
-      sb.textContent = '❄️';
-      sb.style.left = Math.floor(Math.random() * (scene.clientWidth - 50)) + 'px';
-      sb.style.top = Math.floor(Math.random() * (scene.clientHeight - 90) + 40) + 'px';
-      sb.onclick = () => {
-        snowballScore++;
-        state.happy += 2;
-        if (snowballScore % 5 === 0) {
-          state.coins += 5;
-          say(`Поймал ${snowballScore} снежков! Бонус +5 🪙`);
-        }
-        updateStatsUI();
-        sb.remove();
-      };
-      scene.appendChild(sb);
-      setTimeout(() => sb.remove(), 1600);
-    }, 850);
-  }
-
-  function stopSnowballs() {
-    clearInterval(snowballTimer);
-    document.querySelectorAll('.snow-target').forEach(el => el.remove());
-  }
-
-  function openChat() {
-    renderChatModal();
-  }
-
-  function renderChatModal() {
-    const msgsHtml = state.chatHistory.map(m => `
-      <div class="msg ${m.sender}">${m.text}</div>
-    `).join('');
-
-    openModal('💬 Чат с Меовиелем', `
-      <div class="chat-messages" id="chat-box">${msgsHtml}</div>
-      <div class="chat-input-row">
-        <input type="text" class="chat-input" id="chat-inp" placeholder="Напиши Меовиелю..." onkeydown="if(event.key==='Enter') sendChat()">
-        <button class="btn" onclick="sendChat()">➤</button>
-      </div>
-    `);
-    const box = document.getElementById('chat-box');
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function sendChat() {
-    const inp = document.getElementById('chat-inp');
-    const text = inp.value.trim();
-    if (!text) return;
-
-    state.chatHistory.push({ sender: 'user', text });
-    const reply = generateMeovielReply(text);
-    state.chatHistory.push({ sender: 'bot', text: reply });
-    if (state.chatHistory.length > 30) state.chatHistory = state.chatHistory.slice(-30);
-    saveGame();
-    renderChatModal();
-    say('Я ответил тебе в чате! 💬');
-  }
-
-  function generateMeovielReply(userText) {
-    const t = userText.toLowerCase();
-    if (t.includes('привет') || t.includes('здравствуй') || t.includes('хай')) {
-      return 'Привет-привет! ✨ Мои синие крылышки так рады тебя видеть! Как твои дела?';
-    }
-    if (t.includes('как дела') || t.includes('ты как') || t.includes('настроение')) {
-      if (state.hunger < 35) return 'Честно говоря, у меня немного урчит в животике... Может, поедим блинчиков на кухне? 🥞';
-      if (state.energy < 30) return 'Я немного сонный
+}
+function petMeoviel(){if(isSleeping){say('Мрр... я сплю 💤');return;}state.happy+=8;updateUI();say('Мур-мур! Крылышки сияют ✨💙');}
+function toggleSleep(f){
+  isSleeping=(typeof f==='boolean')?f:!isSleeping;
+  document.getElementById('eyes-open').style.display=isSleeping?'none':'block';
+  document.getElementById('eyes-closed').style.display=isSleeping?'block':'none';
+  document.getElementById('zzz').style.display=isSleeping?'block':'none';
+  if(isSleeping){state.energy+=25;say('Спокойной ночи... Zzz 💤');}else{say('Я выспался! ✨');}
+  updateUI();setLocation('home');
+}
+function feedK(t){
+  if(t===1){state.hunger+=25;state.happy+=10;say('Ммм, блинчики! 🥞✨');}
+  else if(t===2){state.hunger+=12;state.thirst+=20;state.happy+=8;say('Вкусный йогурт! 🥛💙');}
+  else{state.thirst+=30;say('Свежая водичка! 💧');}
+  updateUI();
+}
+function doHomework(){
+  if(isSleeping)toggleSleep(false);
+  if(state.energy<15){say('Я устал, пора спать 💤');return;}
+  state.energy-=12;state.happy+=5;state.coins+=10;state.grades.push({subject:'Домашка',grade:5});
+  updateUI();say('Домашка готова! +10 🪙📚');
+}
+function boardTask(){
+  const a=Math.floor(Math.random()*9)+2,b=Math.floor(Math.random()*9)+2,ans=a+b;
+  const opts=[ans,ans+2,ans-1].sort(()=>Math.random()-.5);
+  openModal('📐 Задание у доски','<p style="text-align:center;font-size:16px">Реши пример:<br><b style="font-size:22px;color:#38bdf8">'+a+' + '+b+' = ?</b></p><div style="display:flex;gap:8px;justify-content:center">'+opts.map(o=>'<button class="btn" style="font-size:18px" onclick="ansB('+(o===ans)+')">'+o+'</button>').join('')+'</div>');
+}
+function ansB(ok){
+  closeModal();const s=subjects[state.scheduleIdx%subjects.length];
+  if(ok){state.grades.push({subject:s,grade:5});state.coins+=20;state.happy+=12;state.energy-=10;say('Пятёрка и +20 монеток! 🎉🪙');}
+  else{state.grades.push({subject:s,grade:4});state.coins+=5;say('Поставили 4, молодец! 💙');}
+  updateUI();
+}
+function openDiary(){
+  const r=state.grades.slice().reverse().map(g=>'<div class="list-item"><span>📘 '+g.subject+'</span><b style="color:'+(g.grade===5?'#34d399':'#fbbf24')+'">'+g.grade+'</b></div>').join('');
+  openModal('📓 Дневник Меовиеля',r);
+}
+const cat=[{name:'🥞 Блины',price:15,hunger:25,thirst:0,happy:10},{name:'🥛 Йогурт',price:12,hunger:12,thirst:22,happy:8},{name:'🧃 Сок',price:10,hunger:5,thirst:30,happy:10},{name:'🍰 Тортик',price:25,hunger:35,thirst:5,happy:25}];
+function openShop(){
+  openModal('🛍️ Магазин',cat.map((it,i)=>'<div class="list-item"><div><b>'+it.name+'</b></div><button class="btn btn-gold" onclick="buy('+i+')">🪙 '+it.price+'</button></div>').join(''));
+}
+function buy(i){
+  const it=cat[i];if(state.coins<it.price){alert('Не хватает монеток!');return;}
+  state.coins-=it.price;state.backpack.push({...it});updateUI();say('Купили '+it.name+' в рюкзак! 🎒');
+}
+function openBackpack(){
+  if(!state.backpack.length){openModal('🎒 Рюкзак','<p style="text-align:center">Рюкзачок пуст!</p>');return;}
+  openModal('🎒 Рюкзачок',state.backpack.map((it,i)=>'<div class="list-item"><span>'+it.name+'</span><button class="btn" onclick="eatB('+i+')">Съесть</button></div>').join(''));
+}
+function eatB(i){
+  const it=state.backpack[i];state.backpack.splice(i,1);state.hunger+=it.hunger;state.thirst+=it.thirst;state.happy+=it.happy;
+  updateUI();closeModal();if(currentLoc==='home')setLocation('home');say('Съел '+it.name+' 😋✨');
+}
+function walkSt(){
+  state.happy+=12;state.energy-=8;const c=Math.random()>.4?6:0;state.coins+=c;updateUI();
+  say(c?'Нашли '+c+' монеток в снегу! ❄️🪙':'Отличная прогулка! 💙');
+}
+function startSnow(){
+  clearInterval(snowballTimer);snowballScore=0;say('Лови снежки! ⛄');
+  snowballTimer=setInterval(()=>{
+    if(currentLoc!=='street'){clearInterval(snowballTimer);return;}
+    const sc=document.getElementById('scene'),sb=document.createElement('div');
+    sb.className='snow-target';sb.textContent='❄️';
+    sb.style.left=Math.floor(Math.random()*(sc.clientWidth-50))+'px';
+    sb.style.top=Math.floor(Math.random()*(sc.clientHeight-90)+40)+'px';
+    sb.onclick=()=>{snowballScore++;state.happy+=2;if(snowballScore%5===0){state.coins+=5;say('Поймал '+snowballScore+'! +5 🪙');}updateUI();sb.remove();};
+    sc.appendChild(sb);setTimeout(()=>sb.remove(),1600);
+  },850);
+}
+function openChat(){
+  openModal('💬 Чат с Меовиелем','<div class="chat-messages" id="cbox">'+state.chatHistory.map(m=>'<div class="msg '+m.sender+'">'+m.text+'</div>').join('')+'</div><div class="chat-input-row"><input class="chat-input" id="cinp" placeholder="Напиши..." onkeydown="if(event.key===\'Enter\')sendChat()"><button class="btn" onclick="sendChat()">➤</button></div>');
+  const b=document.getElementById('cbox');b.scrollTop=b.scrollHeight;
+}
+function sendChat(){
+  const inp=document.getElementById('cinp'),t=inp.value.trim();if(!t)return;
+  state.chatHistory.push({sender:'user',text:t});
+  const low=t.toLowerCase();let rep='Мур-мур! Как здорово с тобой болтать ✨💙';
+  if(low.includes('привет'))rep='Привет-привет! Мои крылышки так рады тебя видеть ✨';
+  else if(low.includes('дела'))rep='У меня всё волшебно! Счастье '+state.happy+'%, монеток '+state.coins+' 🪙';
+  else if(low.includes('люблю')||low.includes('мил'))rep='Ой, я засмущался и засиял! Я тебя тоже очень люблю 💙🦊';
+  else if(low.includes('школ')||low.includes('урок'))rep='В школе здорово! Пойдём решим пример у доски? 📐';
+  else if(low.includes('есть')||low.includes('блин'))rep='Обожаю блинчики и йогурт! Заглянем на кухню? 🥞';
+  state.chatHistory.push({sender:'bot',text:rep});saveGame();openChat();
+}
+function openModal(t,h){document.getElementById('modal-title').textContent=t;document.getElementById('modal-body').innerHTML=h;document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+setLocation('home');updateUI();checkOffline();
+</script>
+</body>
+</html>
