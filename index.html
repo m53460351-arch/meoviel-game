@@ -7,28 +7,41 @@
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,sans-serif}
 body{margin:0;background:#050a18;color:#f0f9ff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.top-bar{background:rgba(11,22,48,.92);padding:8px 12px;border-bottom:1px solid rgba(125,211,252,.25);z-index:20}
+.top-bar{background:rgba(11,22,48,.92);padding:8px 10px;border-bottom:1px solid rgba(125,211,252,.25);z-index:20}
 .header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.pet-title{font-weight:800;font-size:16px;color:#7dd3fc;text-shadow:0 0 8px rgba(56,189,248,.6)}
-.coins-badge{background:rgba(251,191,36,.15);border:1px solid #fbbf24;color:#fbbf24;padding:3px 10px;border-radius:20px;font-weight:700;font-size:13px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.stat-item{background:rgba(255,255,255,.06);border-radius:8px;padding:4px 6px;font-size:11px}
-.stat-label{display:flex;justify-content:space-between;margin-bottom:3px}
-.bar-bg{height:5px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden}
+.pet-title{font-weight:800;font-size:15px;color:#7dd3fc;text-shadow:0 0 8px rgba(56,189,248,.6);display:flex;align-items:center;gap:6px}
+.sound-toggle{background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;border-radius:12px;padding:2px 8px;font-size:11px;cursor:pointer}
+.coins-badge{background:rgba(251,191,36,.15);border:1px solid #fbbf24;color:#fbbf24;padding:3px 9px;border-radius:20px;font-weight:700;font-size:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.stat-item{background:rgba(255,255,255,.06);border-radius:7px;padding:3px 4px;font-size:10px}
+.stat-label{display:flex;justify-content:space-between;margin-bottom:2px}
+.bar-bg{height:4px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden}
 .bar-fill{height:100%;transition:width .3s;border-radius:3px}
 .scene{flex:1;position:relative;overflow:hidden;transition:background .5s}
-.scene.home{background:radial-gradient(circle at 50% 35%,#162342,#0b1326 70%,#040814)}
+.scene.home{background:radial-gradient(circle at 50% 25%,#1e2d52,#101a36 65%,#070c1c)}
+.scene.bath{background:radial-gradient(circle at 50% 30%,#134e4a,#0f353b 65%,#06181f)}
 .scene.kitchen{background:radial-gradient(circle at 50% 35%,#1b365d,#0d203d 75%,#061021)}
 .scene.school{background:radial-gradient(circle at 50% 35%,#142d28,#0a1b18 75%,#040d0b)}
 .scene.street{background:linear-gradient(180deg,#050d24,#0e2657 65%,#1e3a8a 66%,#e0f2fe 67%,#bae6fd)}
 .scene.shop{background:radial-gradient(circle at 50% 35%,#291940,#160d24 75%,#090412)}
-.prop{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:12px;text-align:center}
-.prop-icon{font-size:26px;margin-bottom:2px}
-.prop-desk{left:10px;bottom:20px;width:100px;height:82px;border-color:rgba(251,191,36,.4)}
-.prop-bed{right:10px;bottom:20px;width:108px;height:82px;border-color:rgba(167,139,250,.4)}
-.prop-floor-bag{left:50%;transform:translateX(-50%);bottom:12px;background:rgba(14,165,233,.16);border:1px dashed #38bdf8;padding:5px 10px;font-size:11px}
+
+/* Cozy Room Decor */
+.cozy-window{position:absolute;top:14px;left:16px;width:76px;height:86px;background:linear-gradient(180deg,#091536,#1d3b7a);border:3px solid #64748b;border-radius:10px;box-shadow:0 0 15px rgba(56,189,248,.25);overflow:hidden}
+.cozy-window::after{content:'🌙✨';position:absolute;top:8px;left:10px;font-size:16px}
+.cozy-rug{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:220px;height:44px;background:radial-gradient(ellipse,#3b2667,#1e1b4b);border:2px dashed #a78bfa;border-radius:50%;opacity:.85}
+.xmas-tree{position:absolute;top:12px;right:12px;width:95px;height:135px;cursor:pointer;z-index:5;filter:drop-shadow(0 0 10px rgba(52,211,153,.4))}
+@keyframes blinkLights{0%,100%{opacity:1}50%{opacity:.35}}
+.tree-lights{animation:blinkLights 1.4s infinite}
+
+.prop{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);font-size:11px;text-align:center;z-index:6}
+.prop-icon{font-size:24px;margin-bottom:2px}
+.prop-desk{left:10px;bottom:18px;width:92px;height:76px;border-color:rgba(251,191,36,.45)}
+.prop-bed{right:10px;bottom:18px;width:104px;height:78px;border-color:rgba(167,139,250,.55);background:rgba(91,33,182,.22)}
+.prop-floor-bag{left:50%;transform:translateX(-50%);bottom:12px;background:rgba(14,165,233,.2);border:1px dashed #38bdf8;padding:4px 10px;font-size:11px}
 .prop-board{top:12px;left:50%;transform:translateX(-50%);width:86%;max-width:320px;background:#064e3b;border:4px solid #78350f;padding:8px}
-#meoviel{position:absolute;width:245px;height:255px;left:calc(50% - 122px);top:calc(46% - 127px);cursor:grab;z-index:10;touch-action:none;filter:drop-shadow(0 0 16px rgba(56,189,248,.7))}
+.bathtub{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:230px;height:66px;background:linear-gradient(180deg,#f8fafc,#cbd5e1);border-radius:12px 12px 42px 42px;border:3px solid #38bdf8;box-shadow:0 8px 20px rgba(0,0,0,.45);z-index:12;display:flex;align-items:center;justify-content:center;color:#0369a1;font-weight:800;font-size:12px}
+
+#meoviel{position:absolute;width:235px;height:245px;left:calc(50% - 117px);top:calc(45% - 122px);cursor:grab;z-index:10;touch-action:none;filter:drop-shadow(0 0 16px rgba(56,189,248,.7))}
 @keyframes floatW{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .floating{animation:floatW 3.2s ease-in-out infinite}
 @keyframes swayL{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
@@ -37,16 +50,18 @@ body{margin:0;background:#050a18;color:#f0f9ff;height:100dvh;display:flex;flex-d
 .wing-r{transform-origin:144px 102px;animation:swayR 2.8s ease-in-out infinite}
 .speech-bubble{position:absolute;top:-32px;left:50%;transform:translateX(-50%);background:rgba(10,18,38,.94);border:1px solid #38bdf8;color:#e0f2fe;padding:5px 12px;border-radius:14px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s;z-index:30}
 .speech-bubble.show{opacity:1}
-.controls-area{background:rgba(11,22,48,.92);border-top:1px solid rgba(125,211,252,.25);padding:8px;display:flex;flex-direction:column;gap:8px;z-index:20}
+
+.controls-area{background:rgba(11,22,48,.92);border-top:1px solid rgba(125,211,252,.25);padding:7px;display:flex;flex-direction:column;gap:7px;z-index:20}
 .action-buttons{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .action-buttons::-webkit-scrollbar{display:none}
-.btn{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.btn{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;padding:7px 11px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
 .btn:active{background:rgba(56,189,248,.35);transform:scale(.96)}
 .btn-gold{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.5);color:#fef08a}
-.nav-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.nav-btn{background:rgba(255,255,255,.05);border:1px solid transparent;color:#94a3b8;padding:6px 2px;border-radius:8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nav-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.nav-btn{background:rgba(255,255,255,.05);border:1px solid transparent;color:#94a3b8;padding:5px 1px;border-radius:8px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .nav-btn.active{background:rgba(56,189,248,.2);border-color:#38bdf8;color:#fff;font-weight:700}
-.nav-icon{font-size:16px}
+.nav-icon{font-size:15px}
+
 .modal-overlay{position:fixed;inset:0;background:rgba(3,7,18,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-overlay.open{display:flex}
 .modal-card{background:#0f172a;border:1px solid #38bdf8;border-radius:16px;width:100%;max-width:380px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -54,29 +69,33 @@ body{margin:0;background:#050a18;color:#f0f9ff;height:100dvh;display:flex;flex-d
 .close-btn{background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer}
 .modal-body{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .list-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:10px 12px;border-radius:10px}
-.chat-messages{height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.chat-messages{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
 .msg{max-width:82%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.4}
 .msg.bot{align-self:flex-start;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.35);color:#e0f2fe}
 .msg.user{align-self:flex-end;background:#0284c7;color:#fff}
 .chat-input-row{display:flex;gap:6px;margin-top:6px}
 .chat-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.25);border-radius:10px;padding:8px 12px;color:#fff;font-size:14px;outline:none}
-.snow-target{position:absolute;font-size:36px;cursor:pointer}
+.fly-item{position:absolute;font-size:34px;cursor:pointer;z-index:25}
+.bubble-fx{position:absolute;font-size:24px;pointer-events:none;animation:riseUp 1.4s ease-out forwards;z-index:22}
+@keyframes riseUp{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-90px) scale(1.3);opacity:0}}
 .sleeping-zzz{position:absolute;top:8px;right:24px;font-size:20px;color:#bae6fd;font-weight:700;display:none}
 </style>
 </head>
 <body>
 <div class="top-bar">
   <div class="header-row">
-    <div class="pet-title">✨ Меовиель</div>
+    <div class="pet-title">✨ Меовиель <button class="sound-toggle" id="snd-btn" onclick="toggleSound()">🔊 Звук</button></div>
     <div class="coins-badge">🪙 <span id="coins-val">50</span></div>
   </div>
   <div class="stats-grid">
-    <div class="stat-item"><div class="stat-label"><span>🥞 Сытость</span><span id="hunger-txt">80%</span></div><div class="bar-bg"><div class="bar-fill" id="hunger-bar" style="width:80%;background:#38bdf8"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>🥞 Еда</span><span id="hunger-txt">80%</span></div><div class="bar-bg"><div class="bar-fill" id="hunger-bar" style="width:80%;background:#38bdf8"></div></div></div>
     <div class="stat-item"><div class="stat-label"><span>💧 Вода</span><span id="thirst-txt">80%</span></div><div class="bar-bg"><div class="bar-fill" id="thirst-bar" style="width:80%;background:#0ea5e9"></div></div></div>
-    <div class="stat-item"><div class="stat-label"><span>💙 Счастье</span><span id="happy-txt">90%</span></div><div class="bar-bg"><div class="bar-fill" id="happy-bar" style="width:90%;background:#818cf8"></div></div></div>
-    <div class="stat-item"><div class="stat-label"><span>⚡ Энергия</span><span id="energy-txt">85%</span></div><div class="bar-bg"><div class="bar-fill" id="energy-bar" style="width:85%;background:#34d399"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>🫧 Чист.</span><span id="clean-txt">90%</span></div><div class="bar-bg"><div class="bar-fill" id="clean-bar" style="width:90%;background:#2dd4bf"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>💙 Счаст.</span><span id="happy-txt">90%</span></div><div class="bar-bg"><div class="bar-fill" id="happy-bar" style="width:90%;background:#818cf8"></div></div></div>
+    <div class="stat-item"><div class="stat-label"><span>⚡ Сон</span><span id="energy-txt">85%</span></div><div class="bar-bg"><div class="bar-fill" id="energy-bar" style="width:85%;background:#34d399"></div></div></div>
   </div>
 </div>
+
 <div class="scene home" id="scene">
   <div id="env-props"></div>
   <div id="meoviel" class="floating">
@@ -132,10 +151,12 @@ body{margin:0;background:#050a18;color:#f0f9ff;height:100dvh;display:flex;flex-d
     </svg>
   </div>
 </div>
+
 <div class="controls-area">
   <div class="action-buttons" id="action-buttons"></div>
   <div class="nav-bar">
-    <button class="nav-btn active" onclick="setLocation('home',this)"><span class="nav-icon">🏠</span>Дом</button>
+    <button class="nav-btn active" onclick="setLocation('home',this)"><span class="nav-icon">🏠</span>Комната</button>
+    <button class="nav-btn" onclick="setLocation('bath',this)"><span class="nav-icon">🛁</span>Ванна</button>
     <button class="nav-btn" onclick="setLocation('kitchen',this)"><span class="nav-icon">🥞</span>Кухня</button>
     <button class="nav-btn" onclick="setLocation('school',this)"><span class="nav-icon">🏫</span>Школа</button>
     <button class="nav-btn" onclick="setLocation('street',this)"><span class="nav-icon">❄️</span>Улица</button>
@@ -143,18 +164,44 @@ body{margin:0;background:#050a18;color:#f0f9ff;height:100dvh;display:flex;flex-d
     <button class="nav-btn" onclick="openChat()"><span class="nav-icon">💬</span>Чат</button>
   </div>
 </div>
+
 <div class="modal-overlay" id="modal">
   <div class="modal-card">
     <div class="modal-header"><span id="modal-title">Окно</span><button class="close-btn" onclick="closeModal()">✕</button></div>
     <div class="modal-body" id="modal-body"></div>
   </div>
 </div>
+
 <script>
-const defSt={coins:50,hunger:80,thirst:80,happy:90,energy:85,backpack:[{name:'🥞 Тёплые блинчики',hunger:25,thirst:0,happy:10},{name:'🥛 Черничный йогурт',hunger:12,thirst:22,happy:8}],grades:[{subject:'Математика',grade:5},{subject:'Магия крыльев',grade:5}],scheduleIdx:0,chatHistory:[{sender:'bot',text:'Привет! Я Меовиель ✨ Так рад, что ты со мной!'}],lastVisit:Date.now()};
-let state=JSON.parse(localStorage.getItem('meoviel_save_v2'))||defSt;
-let currentLoc='home',isSleeping=false,snowballScore=0,snowballTimer=null,bubbleTimeout;
-const subjects=['Математика','Рисование звёзд','Магия крыльев','Чтение'];
-function saveGame(){state.lastVisit=Date.now();localStorage.setItem('meoviel_save_v2',JSON.stringify(state));}
+let soundOn=true,audioCtx=null;
+function initAudio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}
+function toggleSound(){soundOn=!soundOn;document.getElementById('snd-btn').textContent=soundOn?'🔊 Звук':'🔇 Без зв.';if(soundOn)playSnd('tap');}
+function playSnd(type){
+  if(!soundOn)return;initAudio();if(!audioCtx)return;
+  const now=audioCtx.currentTime;
+  const tone=(f,d,t='sine',v=0.14,delay=0)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=t;o.frequency.setValueAtTime(f,now+delay);
+    g.gain.setValueAtTime(v,now+delay);g.gain.exponentialRampToValueAtTime(0.001,now+delay+d);
+    o.connect(g);g.connect(audioCtx.destination);o.start(now+delay);o.stop(now+delay+d);
+  };
+  if(type==='tap')tone(520,0.08,'sine',0.1);
+  else if(type==='purr'){tone(130,0.35,'triangle',0.18,0);tone(145,0.35,'triangle',0.16,0.12);tone(660,0.25,'sine',0.08,0.15);}
+  else if(type==='coin'){tone(987,0.1,'sine',0.15,0);tone(1318,0.28,'sine',0.15,0.09);}
+  else if(type==='eat'){tone(360,0.1,'triangle',0.15,0);tone(480,0.12,'triangle',0.15,0.1);tone(620,0.18,'sine',0.12,0.2);}
+  else if(type==='win'){tone(523,0.12,'sine',0.15,0);tone(659,0.12,'sine',0.15,0.11);tone(784,0.12,'sine',0.15,0.22);tone(1046,0.3,'sine',0.16,0.33);}
+  else if(type==='snow'){tone(820,0.08,'sine',0.12,0);tone(1100,0.1,'sine',0.1,0.05);}
+  else if(type==='bubble'){tone(440,0.09,'sine',0.12,0);tone(660,0.12,'sine',0.12,0.06);tone(880,0.14,'sine',0.1,0.12);}
+  else if(type==='msg'){tone(587,0.1,'sine',0.12,0);tone(880,0.16,'sine',0.12,0.08);}
+  else if(type==='sleep'){tone(392,0.28,'sine',0.11,0);tone(329,0.38,'sine',0.11,0.24);}
+}
+
+const defSt={coins:50,hunger:80,thirst:80,clean:90,happy:90,energy:85,backpack:[{name:'🥞 Тёплые блинчики',hunger:25,thirst:0,happy:10},{name:'🥛 Черничный йогурт',hunger:12,thirst:22,happy:8}],grades:[{subject:'Математика',grade:5},{subject:'Магия крыльев',grade:5}],scheduleIdx:0,chatHistory:[{sender:'bot',text:'Привет! Я Меовиель ✨ Посмотри, какая у меня теперь уютная комната и ёлочка! 🎄'}],lastVisit:Date.now()};
+let state=JSON.parse(localStorage.getItem('meoviel_save_v3'))||defSt;
+let currentLoc='home',isSleeping=false,miniTimer=null,miniScore=0,bubbleTimeout,treeGiftReady=true;
+const subjects=['Математика','Чтение','Рисование звёзд','Магия крыльев'];
+
+function saveGame(){state.lastVisit=Date.now();localStorage.setItem('meoviel_save_v3',JSON.stringify(state));}
 function checkOffline(){
   const mins=Math.floor((Date.now()-(state.lastVisit||Date.now()))/60000);
   if(mins>=2){
@@ -166,10 +213,12 @@ function checkOffline(){
 }
 function updateUI(){
   state.hunger=Math.max(0,Math.min(100,state.hunger));state.thirst=Math.max(0,Math.min(100,state.thirst));
-  state.happy=Math.max(0,Math.min(100,state.happy));state.energy=Math.max(0,Math.min(100,state.energy));
+  state.clean=Math.max(0,Math.min(100,state.clean));state.happy=Math.max(0,Math.min(100,state.happy));
+  state.energy=Math.max(0,Math.min(100,state.energy));
   document.getElementById('coins-val').textContent=state.coins;
   document.getElementById('hunger-txt').textContent=state.hunger+'%';document.getElementById('hunger-bar').style.width=state.hunger+'%';
   document.getElementById('thirst-txt').textContent=state.thirst+'%';document.getElementById('thirst-bar').style.width=state.thirst+'%';
+  document.getElementById('clean-txt').textContent=state.clean+'%';document.getElementById('clean-bar').style.width=state.clean+'%';
   document.getElementById('happy-txt').textContent=state.happy+'%';document.getElementById('happy-bar').style.width=state.happy+'%';
   document.getElementById('energy-txt').textContent=state.energy+'%';document.getElementById('energy-bar').style.width=state.energy+'%';
   saveGame();
@@ -178,9 +227,18 @@ function say(t){
   const b=document.getElementById('speech-bubble');b.textContent=t;b.classList.add('show');
   clearTimeout(bubbleTimeout);bubbleTimeout=setTimeout(()=>b.classList.remove('show'),2800);
 }
+function spawnBubbles(emoji='🫧',count=6){
+  const sc=document.getElementById('scene');
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');el.className='bubble-fx';el.textContent=emoji;
+    el.style.left=(30+Math.random()*40)+'%';el.style.top=(35+Math.random()*25)+'%';
+    sc.appendChild(el);setTimeout(()=>el.remove(),1400);
+  }
+}
+
 const petEl=document.getElementById('meoviel');
 let isDrag=false,sX,sY,oX,oY,moved=false;
-petEl.addEventListener('pointerdown',e=>{isDrag=true;moved=false;petEl.classList.remove('floating');sX=e.clientX;sY=e.clientY;oX=petEl.offsetLeft;oY=petEl.offsetTop;petEl.setPointerCapture(e.pointerId);});
+petEl.addEventListener('pointerdown',e=>{initAudio();isDrag=true;moved=false;petEl.classList.remove('floating');sX=e.clientX;sY=e.clientY;oX=petEl.offsetLeft;oY=petEl.offsetTop;petEl.setPointerCapture(e.pointerId);});
 petEl.addEventListener('pointermove',e=>{
   if(!isDrag)return;const dx=e.clientX-sX,dy=e.clientY-sY;if(Math.abs(dx)>5||Math.abs(dy)>5)moved=true;
   const sc=document.getElementById('scene');
@@ -195,18 +253,60 @@ petEl.addEventListener('pointerup',e=>{
   }
 });
 function ov(r1,r2){return!(r1.right<r2.left||r1.left>r2.right||r1.bottom<r2.top||r1.top>r2.bottom);}
+
 function setLocation(loc,btn){
+  playSnd('tap');
   if(isSleeping&&loc!=='home')toggleSleep(false);
-  clearInterval(snowballTimer);document.querySelectorAll('.snow-target').forEach(e=>e.remove());
+  clearInterval(miniTimer);document.querySelectorAll('.fly-item').forEach(e=>e.remove());
   currentLoc=loc;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
   document.getElementById('scene').className='scene '+loc;
   document.getElementById('worn-backpack').style.display=(loc==='school')?'block':'none';
   const props=document.getElementById('env-props'),acts=document.getElementById('action-buttons');
   props.innerHTML='';acts.innerHTML='';
-  petEl.style.left='calc(50% - 122px)';petEl.style.top=(loc==='school')?'calc(54% - 115px)':'calc(45% - 125px)';
+  petEl.style.left='calc(50% - 117px)';
+  petEl.style.top=(loc==='school')?'calc(54% - 115px)':(loc==='bath'?'calc(40% - 115px)':'calc(45% - 122px)');
+
   if(loc==='home'){
-    props.innerHTML='<div class="prop prop-desk" id="prop-desk" onclick="doHomework()"><div class="prop-icon">🪔📚</div><div>Стол (Уроки)</div></div><div class="prop prop-floor-bag" onclick="openBackpack()"><div>🎒 Рюкзак ('+state.backpack.length+')</div></div><div class="prop prop-bed" id="prop-bed" onclick="toggleSleep()"><div class="prop-icon">🛏️✨</div><div>Кровать</div></div>';
-    acts.innerHTML='<button class="btn" onclick="petMeoviel()">✋ Погладить</button><button class="btn" onclick="doHomework()">📝 Уроки</button><button class="btn" onclick="toggleSleep()">🛏️ '+(isSleeping?'Разбудить':'Спать')+'</button><button class="btn" onclick="openBackpack()">🎒 Рюкзак</button>';
+    props.innerHTML=`
+      <div class="cozy-window"></div>
+      <div class="cozy-rug"></div>
+      <div class="xmas-tree" onclick="tapTree()">
+        <svg viewBox="0 0 100 140" width="100%" height="100%">
+          <rect x="42" y="114" width="16" height="18" rx="3" fill="#78350f"/>
+          <polygon points="50,14 20,54 80,54" fill="#15803d" stroke="#4ade80" stroke-width="1.5"/>
+          <polygon points="50,36 14,84 86,84" fill="#166534" stroke="#4ade80" stroke-width="1.5"/>
+          <polygon points="50,62 8,116 92,116" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+          <polygon points="50,2 53,10 61,10 55,15 57,23 50,18 43,23 45,15 39,10 47,10" fill="#fbbf24"/>
+          <g class="tree-lights">
+            <circle cx="42" cy="42" r="3.5" fill="#f43f5e"/><circle cx="60" cy="46" r="3.5" fill="#38bdf8"/>
+            <circle cx="34" cy="70" r="4" fill="#fbbf24"/><circle cx="52" cy="66" r="3.5" fill="#a78bfa"/><circle cx="68" cy="74" r="4" fill="#f43f5e"/>
+            <circle cx="26" cy="100" r="4" fill="#38bdf8"/><circle cx="46" cy="96" r="4" fill="#fbbf24"/><circle cx="64" cy="104" r="4" fill="#4ade80"/><circle cx="76" cy="98" r="3.5" fill="#f43f5e"/>
+          </g>
+        </svg>
+      </div>
+      <div class="prop prop-desk" id="prop-desk" onclick="doHomework()"><div class="prop-icon">🪔📚</div><div>Стол (Уроки)</div></div>
+      <div class="prop prop-floor-bag" onclick="openBackpack()"><div>🎒 Рюкзак (${state.backpack.length})</div></div>
+      <div class="prop prop-bed" id="prop-bed" onclick="toggleSleep()"><div class="prop-icon">🛏️💤</div><div>Мягкая кровать</div></div>
+    `;
+    acts.innerHTML=`
+      <button class="btn" onclick="petMeoviel()">✋ Погладить</button>
+      <button class="btn" onclick="toggleSleep()">🛏️ ${isSleeping?'Разбудить':'Спать в кроватке'}</button>
+      <button class="btn" onclick="doHomework()">📝 Уроки</button>
+      <button class="btn btn-gold" onclick="openMiniGames()">🎮 Мини-игры</button>
+      <button class="btn" onclick="openBackpack()">🎒 Рюкзак</button>
+    `;
+  }else if(loc==='bath'){
+    props.innerHTML=`
+      <div class="prop" style="top:14px;left:50%;transform:translateX(-50%);width:82%"><div style="font-weight:700;color:#5eead4">🛁 Уютная ванная Меовиеля</div></div>
+      <div class="bathtub">🫧 Тёплая пенная ванна 🫧</div>
+    `;
+    acts.innerHTML=`
+      <button class="btn" onclick="washPet('soap')">🧼 Намылить пеной</button>
+      <button class="btn" onclick="washPet('shower')">🚿 Смыть душем</button>
+      <button class="btn" onclick="washPet('duck')">🦆 Поиграть с уточкой</button>
+      <button class="btn" onclick="petMeoviel()">✋ Погладить</button>
+    `;
+    say('Ура, купаться! Обожаю мыльные пузырьки 🫧💙');
   }else if(loc==='kitchen'){
     props.innerHTML='<div class="prop" style="top:14px;left:50%;transform:translateX(-50%);width:80%"><div style="font-weight:700;color:#7dd3fc">🍽️ Кухня Меовиеля</div></div>';
     acts.innerHTML='<button class="btn" onclick="feedK(1)">🥞 Блины</button><button class="btn" onclick="feedK(2)">🥛 Йогурт</button><button class="btn" onclick="feedK(3)">💧 Вода</button><button class="btn" onclick="openBackpack()">🎒 Из рюкзака</button>';
@@ -214,10 +314,10 @@ function setLocation(loc,btn){
     const s=subjects[state.scheduleIdx%subjects.length];
     props.innerHTML='<div class="prop prop-board" onclick="boardTask()"><div style="font-size:11px;color:#a7f3d0">Урок: <b>'+s+'</b></div><div style="font-size:13px;font-weight:700;margin-top:3px">🧑‍🏫 Нажми для ответа у доски!</div></div>';
     acts.innerHTML='<button class="btn" onclick="boardTask()">📐 К доске!</button><button class="btn" onclick="openBackpack()">🔔 Переменка</button><button class="btn btn-gold" onclick="openDiary()">📓 Дневник</button><button class="btn" onclick="state.scheduleIdx++;setLocation(\'school\')">⏭️ След. урок</button>';
-    say('Я надел рюкзачок и готов учиться! 🎒');
+    say('Я надел рюкзачок! Урок: '+s+' 🎒');
   }else if(loc==='street'){
     props.innerHTML='<div class="prop" style="top:14px;left:14px">❄️ Снежная полянка</div>';
-    acts.innerHTML='<button class="btn" onclick="walkSt()">🐾 Погулять</button><button class="btn" onclick="startSnow()">⛄ Снежки</button><button class="btn" onclick="petMeoviel()">✋ Погладить</button>';
+    acts.innerHTML='<button class="btn" onclick="walkSt()">🐾 Погулять</button><button class="btn" onclick="startSnow()">⛄ Снежки</button><button class="btn btn-gold" onclick="startStarsGame()">✨ Ловля звёзд</button>';
     say('Поиграем на улице? ❄️');
   }else if(loc==='shop'){
     props.innerHTML='<div class="prop" style="top:14px;left:50%;transform:translateX(-50%);width:85%"><div style="font-weight:700;color:#e9d5ff">🛍️ Магазин вкусняшек</div></div>';
@@ -225,16 +325,51 @@ function setLocation(loc,btn){
     openShop();
   }
 }
-function petMeoviel(){if(isSleeping){say('Мрр... я сплю 💤');return;}state.happy+=8;updateUI();say('Мур-мур! Крылышки сияют ✨💙');}
+
+function tapTree(){
+  if(treeGiftReady){
+    treeGiftReady=false;playSnd('coin');state.coins+=15;state.happy+=10;updateUI();
+    spawnBubbles('🎄',5);say('Под ёлочкой лежал подарок: +15 монеток! 🎁🪙');
+  }else{
+    playSnd('win');state.happy+=5;updateUI();spawnBubbles('✨',5);
+    say('Огоньки на ёлочке так красиво переливаются! 🎄✨');
+  }
+}
+
+function washPet(mode){
+  playSnd('bubble');
+  if(mode==='soap'){
+    state.clean+=15;state.happy+=6;spawnBubbles('🫧',8);
+    say('Сколько пушистой пены! Щекотно! 🧼🫧');
+  }else if(mode==='shower'){
+    state.clean+=25;state.happy+=8;spawnBubbles('💧',8);
+    say('Тёплый душ! Шерсть и крылышки теперь сияют чистотой ✨🚿');
+  }else{
+    state.clean+=10;state.happy+=14;spawnBubbles('🦆',5);
+    say('Кря-кря! Весело купаться с уточкой! 🦆💙');
+  }
+  updateUI();
+}
+
+function petMeoviel(){playSnd('purr');if(isSleeping){say('Мрр... я сладко сплю в кроватке 💤');return;}state.happy+=8;updateUI();say('Мур-мур! Крылышки сияют от радости ✨💙');}
 function toggleSleep(f){
+  playSnd('sleep');
   isSleeping=(typeof f==='boolean')?f:!isSleeping;
   document.getElementById('eyes-open').style.display=isSleeping?'none':'block';
   document.getElementById('eyes-closed').style.display=isSleeping?'block':'none';
   document.getElementById('zzz').style.display=isSleeping?'block':'none';
-  if(isSleeping){state.energy+=25;say('Спокойной ночи... Zzz 💤');}else{say('Я выспался! ✨');}
-  updateUI();setLocation('home');
+  if(isSleeping){
+    state.energy+=35;state.happy+=8;
+    petEl.style.left='calc(100% - 190px)';petEl.style.top='calc(100% - 210px)';
+    say('Укутался в одеялко... Спокойной ночи Zzz 🛏️💤');
+  }else{
+    petEl.style.left='calc(50% - 117px)';petEl.style.top='calc(45% - 122px)';
+    say('Я отлично выспался в кроватке! ✨');
+  }
+  updateUI();
 }
 function feedK(t){
+  playSnd('eat');
   if(t===1){state.hunger+=25;state.happy+=10;say('Ммм, блинчики! 🥞✨');}
   else if(t===2){state.hunger+=12;state.thirst+=20;state.happy+=8;say('Вкусный йогурт! 🥛💙');}
   else{state.thirst+=30;say('Свежая водичка! 💧');}
@@ -242,75 +377,121 @@ function feedK(t){
 }
 function doHomework(){
   if(isSleeping)toggleSleep(false);
-  if(state.energy<15){say('Я устал, пора спать 💤');return;}
+  if(state.energy<15){playSnd('tap');say('Я устал, пора в кроватку 💤');return;}
+  playSnd('win');
   state.energy-=12;state.happy+=5;state.coins+=10;state.grades.push({subject:'Домашка',grade:5});
   updateUI();say('Домашка готова! +10 🪙📚');
 }
+
+/* --- MINI GAMES HUB --- */
+function openMiniGames(){
+  playSnd('tap');
+  openModal('🎮 Мини-игры с Меовиелем',`
+    <div class="list-item">
+      <div><b>✨ Ловля падающих звёзд</b><div style="font-size:11px;opacity:.75">Лови звёзды на экране и получай монетки</div></div>
+      <button class="btn btn-gold" onclick="closeModal();startStarsGame()">Играть</button>
+    </div>
+    <div class="list-item">
+      <div><b>🥤 Угадай стаканчик</b><div style="font-size:11px;opacity:.75">Найди спрятанную рыбку (+15 🪙)</div></div>
+      <button class="btn btn-gold" onclick="startCupsGame()">Играть</button>
+    </div>
+    <div class="list-item">
+      <div><b>⛄ Снежная битва</b><div style="font-size:11px;opacity:.75">Перейти на улицу и ловить снежки</div></div>
+      <button class="btn btn-gold" onclick="closeModal();setLocation('street');startSnow()">Играть</button>
+    </div>
+  `);
+}
+
+function startStarsGame(){
+  playSnd('tap');clearInterval(miniTimer);document.querySelectorAll('.fly-item').forEach(e=>e.remove());
+  miniScore=0;say('Лови падающие звёздочки! ✨');
+  miniTimer=setInterval(()=>{
+    const sc=document.getElementById('scene'),st=document.createElement('div');
+    st.className='fly-item';st.textContent='🌟';
+    st.style.left=Math.floor(Math.random()*(sc.clientWidth-50))+'px';
+    st.style.top=Math.floor(Math.random()*(sc.clientHeight-90)+30)+'px';
+    st.onclick=()=>{
+      playSnd('win');miniScore++;state.happy+=3;
+      if(miniScore%4===0){playSnd('coin');state.coins+=8;say('Поймал '+miniScore+' звёзд! +8 🪙✨');}
+      updateUI();st.remove();
+    };
+    sc.appendChild(st);setTimeout(()=>st.remove(),1500);
+  },800);
+  setTimeout(()=>{clearInterval(miniTimer);say('Звездопад закончился! Поймано: '+miniScore+' 🌟');},14000);
+}
+
+function startCupsGame(){
+  playSnd('tap');
+  const winIdx=Math.floor(Math.random()*3);
+  openModal('🥤 Где спрятана золотая рыбка?',`
+    <p style="text-align:center;font-size:14px">Меовиель спрятал вкусную рыбку под одним из стаканчиков. Угадай где!</p>
+    <div style="display:flex;justify-content:space-around;padding:12px 0">
+      ${[0,1,2].map(i=>`<button class="btn" style="font-size:32px;padding:14px 18px" onclick="guessCup(${i},${winIdx})">🥤</button>`).join('')}
+    </div>
+  `);
+}
+function guessCup(pick,win){
+  if(pick===win){
+    playSnd('coin');state.coins+=15;state.happy+=12;updateUI();
+    openModal('🎉 Угадал!','<p style="text-align:center;font-size:15px">Рыбка 🐟 была именно там! Меовиель счастлив: <b>+15 🪙</b></p><button class="btn" style="width:100%" onclick="startCupsGame()">Сыграть ещё раз</button>');
+  }else{
+    playSnd('tap');
+    openModal('😸 Мимо!','<p style="text-align:center;font-size:15px">Этот стаканчик пуст! Рыбка была под стаканчиком №'+(win+1)+'</p><button class="btn" style="width:100%" onclick="startCupsGame()">Попробовать снова</button>');
+  }
+}
+
 function boardTask(){
-  const a=Math.floor(Math.random()*9)+2,b=Math.floor(Math.random()*9)+2,ans=a+b;
-  const opts=[ans,ans+2,ans-1].sort(()=>Math.random()-.5);
-  openModal('📐 Задание у доски','<p style="text-align:center;font-size:16px">Реши пример:<br><b style="font-size:22px;color:#38bdf8">'+a+' + '+b+' = ?</b></p><div style="display:flex;gap:8px;justify-content:center">'+opts.map(o=>'<button class="btn" style="font-size:18px" onclick="ansB('+(o===ans)+')">'+o+'</button>').join('')+'</div>');
+  playSnd('tap');
+  const s=subjects[state.scheduleIdx%subjects.length];
+  let q='',opts=[];
+  if(s==='Математика'){
+    const a=Math.floor(Math.random()*9)+2,b=Math.floor(Math.random()*9)+2,ans=a+b;
+    q='Реши пример у доски:<br><b style="font-size:22px;color:#38bdf8">'+a+' + '+b+' = ?</b>';
+    opts=[{t:ans,ok:true},{t:ans+2,ok:false},{t:ans-1,ok:false}];
+  }else if(s==='Чтение'){
+    const tasks=[
+      {q:'Вставь пропущенную букву:<br><b style="font-size:20px;color:#38bdf8">ЗВ_ЗДОЧКА</b>',opts:[{t:'Ё',ok:true},{t:'И',ok:false},{t:'А',ok:false}]},
+      {q:'Вставь пропущенную букву:<br><b style="font-size:20px;color:#38bdf8">КРЫЛ_ШКИ</b>',opts:[{t:'Ы',ok:true},{t:'И',ok:false},{t:'У',ok:false}]},
+      {q:'Кто главный герой нашей игры?<br><b style="font-size:20px;color:#38bdf8">МЕОВИ_ЛЬ</b>',opts:[{t:'Е',ok:true},{t:'О',ok:false},{t:'Я',ok:false}]}
+    ];
+    const pick=tasks[Math.floor(Math.random()*tasks.length)];q=pick.q;opts=pick.opts;
+  }else if(s==='Рисование звёзд'){
+    const tasks=[
+      {q:'Какой цвет получится, если смешать синий и белый?',opts:[{t:'Голубой',ok:true},{t:'Зелёный',ok:false},{t:'Красный',ok:false}]},
+      {q:'Каким цветом сияют звёздочки на шерсти Меовиеля?',opts:[{t:'Бело-голубым',ok:true},{t:'Чёрным',ok:false},{t:'Коричневым',ok:false}]}
+    ];
+    const pick=tasks[Math.floor(Math.random()*tasks.length)];q=pick.q;opts=pick.opts;
+  }else{
+    const tasks=[
+      {q:'Какое заклинание зажигает звёзды на крыльях?',opts:[{t:'Люмос Астра ✨',ok:true},{t:'Аква Брызг 💧',ok:false},{t:'Сонный Храп 💤',ok:false}]},
+      {q:'Что помогает Меовиелю высоко летать?',opts:[{t:'Сияющие крылья',ok:true},{t:'Тяжёлый портфель',ok:false},{t:'Снежный ком',ok:false}]}
+    ];
+    const pick=tasks[Math.floor(Math.random()*tasks.length)];q=pick.q;opts=pick.opts;
+  }
+  opts.sort(()=>Math.random()-.5);
+  openModal('📐 Урок: '+s,'<p style="text-align:center;font-size:15px">'+q+'</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'+opts.map(o=>'<button class="btn" style="font-size:16px" onclick="ansB('+o.ok+')">'+o.t+'</button>').join('')+'</div>');
 }
 function ansB(ok){
   closeModal();const s=subjects[state.scheduleIdx%subjects.length];
-  if(ok){state.grades.push({subject:s,grade:5});state.coins+=20;state.happy+=12;state.energy-=10;say('Пятёрка и +20 монеток! 🎉🪙');}
-  else{state.grades.push({subject:s,grade:4});state.coins+=5;say('Поставили 4, молодец! 💙');}
+  if(ok){playSnd('win');state.grades.push({subject:s,grade:5});state.coins+=20;state.happy+=12;state.energy-=10;say('Пятёрка по предмету «'+s+'» и +20 🪙! 🎉');}
+  else{playSnd('tap');state.grades.push({subject:s,grade:4});state.coins+=5;say('Поставили 4, в следующий раз будет 5! 💙');}
   updateUI();
 }
 function openDiary(){
+  playSnd('tap');
   const r=state.grades.slice().reverse().map(g=>'<div class="list-item"><span>📘 '+g.subject+'</span><b style="color:'+(g.grade===5?'#34d399':'#fbbf24')+'">'+g.grade+'</b></div>').join('');
   openModal('📓 Дневник Меовиеля',r);
 }
 const cat=[{name:'🥞 Блины',price:15,hunger:25,thirst:0,happy:10},{name:'🥛 Йогурт',price:12,hunger:12,thirst:22,happy:8},{name:'🧃 Сок',price:10,hunger:5,thirst:30,happy:10},{name:'🍰 Тортик',price:25,hunger:35,thirst:5,happy:25}];
 function openShop(){
+  playSnd('tap');
   openModal('🛍️ Магазин',cat.map((it,i)=>'<div class="list-item"><div><b>'+it.name+'</b></div><button class="btn btn-gold" onclick="buy('+i+')">🪙 '+it.price+'</button></div>').join(''));
 }
 function buy(i){
-  const it=cat[i];if(state.coins<it.price){alert('Не хватает монеток!');return;}
-  state.coins-=it.price;state.backpack.push({...it});updateUI();say('Купили '+it.name+' в рюкзак! 🎒');
+  const it=cat[i];if(state.coins<it.price){playSnd('tap');alert('Не хватает монеток!');return;}
+  playSnd('coin');state.coins-=it.price;state.backpack.push({...it});updateUI();say('Купили '+it.name+' в рюкзак! 🎒');
 }
 function openBackpack(){
+  playSnd('tap');
   if(!state.backpack.length){openModal('🎒 Рюкзак','<p style="text-align:center">Рюкзачок пуст!</p>');return;}
-  openModal('🎒 Рюкзачок',state.backpack.map((it,i)=>'<div class="list-item"><span>'+it.name+'</span><button class="btn" onclick="eatB('+i+')">Съесть</button></div>').join(''));
-}
-function eatB(i){
-  const it=state.backpack[i];state.backpack.splice(i,1);state.hunger+=it.hunger;state.thirst+=it.thirst;state.happy+=it.happy;
-  updateUI();closeModal();if(currentLoc==='home')setLocation('home');say('Съел '+it.name+' 😋✨');
-}
-function walkSt(){
-  state.happy+=12;state.energy-=8;const c=Math.random()>.4?6:0;state.coins+=c;updateUI();
-  say(c?'Нашли '+c+' монеток в снегу! ❄️🪙':'Отличная прогулка! 💙');
-}
-function startSnow(){
-  clearInterval(snowballTimer);snowballScore=0;say('Лови снежки! ⛄');
-  snowballTimer=setInterval(()=>{
-    if(currentLoc!=='street'){clearInterval(snowballTimer);return;}
-    const sc=document.getElementById('scene'),sb=document.createElement('div');
-    sb.className='snow-target';sb.textContent='❄️';
-    sb.style.left=Math.floor(Math.random()*(sc.clientWidth-50))+'px';
-    sb.style.top=Math.floor(Math.random()*(sc.clientHeight-90)+40)+'px';
-    sb.onclick=()=>{snowballScore++;state.happy+=2;if(snowballScore%5===0){state.coins+=5;say('Поймал '+snowballScore+'! +5 🪙');}updateUI();sb.remove();};
-    sc.appendChild(sb);setTimeout(()=>sb.remove(),1600);
-  },850);
-}
-function openChat(){
-  openModal('💬 Чат с Меовиелем','<div class="chat-messages" id="cbox">'+state.chatHistory.map(m=>'<div class="msg '+m.sender+'">'+m.text+'</div>').join('')+'</div><div class="chat-input-row"><input class="chat-input" id="cinp" placeholder="Напиши..." onkeydown="if(event.key===\'Enter\')sendChat()"><button class="btn" onclick="sendChat()">➤</button></div>');
-  const b=document.getElementById('cbox');b.scrollTop=b.scrollHeight;
-}
-function sendChat(){
-  const inp=document.getElementById('cinp'),t=inp.value.trim();if(!t)return;
-  state.chatHistory.push({sender:'user',text:t});
-  const low=t.toLowerCase();let rep='Мур-мур! Как здорово с тобой болтать ✨💙';
-  if(low.includes('привет'))rep='Привет-привет! Мои крылышки так рады тебя видеть ✨';
-  else if(low.includes('дела'))rep='У меня всё волшебно! Счастье '+state.happy+'%, монеток '+state.coins+' 🪙';
-  else if(low.includes('люблю')||low.includes('мил'))rep='Ой, я засмущался и засиял! Я тебя тоже очень люблю 💙🦊';
-  else if(low.includes('школ')||low.includes('урок'))rep='В школе здорово! Пойдём решим пример у доски? 📐';
-  else if(low.includes('есть')||low.includes('блин'))rep='Обожаю блинчики и йогурт! Заглянем на кухню? 🥞';
-  state.chatHistory.push({sender:'bot',text:rep});saveGame();openChat();
-}
-function openModal(t,h){document.getElementById('modal-title').textContent=t;document.getElementById('modal-body').innerHTML=h;document.getElementById('modal').classList.add('open');}
-function closeModal(){document.getElementById('modal').classList.remove('open');}
-setLocation('home');updateUI();checkOffline();
-</script>
-</body>
-</html>
+  openModal('🎒 Рюкзачок',state.backpack.map((it,i)=>'<div class="list-item"><span>'+it.name
